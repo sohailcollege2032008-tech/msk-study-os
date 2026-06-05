@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Physio Msk Written &mdash; MSK Module</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & base ─────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{font-family:'Segoe UI',system-ui,sans-serif;line-height:1.5;
+     background:var(--bg);color:var(--text);transition:background .2s,color .2s;
+     overflow-x:hidden;max-width:100vw;
+     --main-fs:15px;--content-width:880px;
+     --arabic-font:'Amiri','Noto Naskh Arabic',Georgia,serif;
+     --exp-color:rgba(230,237,243,.88);
+}
+
+/* ── Font size steps (applied to main content only) ────────────────────── */
+body[data-fs="s"] {--main-fs:13px}
+body[data-fs="l"] {--main-fs:17px}
+body[data-fs="xl"]{--main-fs:19px}
+
+/* ── Theme: dark (default) ─────────────────────────────────────────────── */
+body,.theme-dark{
+  --bg:#0d1117;--surface:#161b22;--card:#1c2128;--border:#30363d;
+  --accent:#e94560;--correct:#3fb950;--wrong:#f85149;--text:#e6edf3;
+  --muted:#8b949e;--nav-h:54px;--filter-h:44px;--progress-bg:#21262d;
+  --star-active:#f0e040;--badge-bg:rgba(233,69,96,.13);--badge-border:rgba(233,69,96,.3);
+  --got-it:#3fb950;--missed:#f85149;--shadow:rgba(0,0,0,.4);
+  --written-bg:rgba(99,179,237,.07);--written-border:#4a9eca;
+  --written-accent:#63b3ed;--written-label:#90cdf4;
+}
+
+/* ── Theme: light ──────────────────────────────────────────────────────── */
+body.theme-light{
+  --bg:#f6f8fa;--surface:#ffffff;--card:#ffffff;--border:#d0d7de;
+  --accent:#0969da;--correct:#1a7f37;--wrong:#cf222e;--text:#1f2328;
+  --muted:#656d76;--progress-bg:#eaeef2;--badge-bg:rgba(9,105,218,.1);
+  --badge-border:rgba(9,105,218,.3);--got-it:#1a7f37;--missed:#cf222e;
+  --shadow:rgba(0,0,0,.1);
+  --written-bg:rgba(9,105,218,.06);--written-border:#0969da;
+  --written-accent:#0550ae;--written-label:#0969da;
+}
+
+/* ── Theme: sepia ──────────────────────────────────────────────────────── */
+body.theme-sepia{
+  --bg:#f4ecd8;--surface:#fdf6e3;--card:#fdf6e3;--border:#d4c5a0;
+  --accent:#a0522d;--correct:#3a7a3a;--wrong:#b22222;--text:#433422;
+  --muted:#8a7060;--progress-bg:#e8ddc0;--badge-bg:rgba(160,82,45,.1);
+  --badge-border:rgba(160,82,45,.3);--got-it:#3a7a3a;--missed:#b22222;
+  --shadow:rgba(100,60,20,.15);
+  --written-bg:rgba(100,60,200,.06);--written-border:#7050a0;
+  --written-accent:#5a3a8a;--written-label:#6a4a9a;
+}
+
+/* ── Theme: high-contrast ──────────────────────────────────────────────── */
+body.theme-hc{
+  --bg:#000000;--surface:#000000;--card:#000000;--border:#ffffff;
+  --accent:#ffff00;--correct:#00ff00;--wrong:#ff4444;--text:#ffffff;
+  --muted:#cccccc;--progress-bg:#333;--badge-bg:rgba(255,255,0,.15);
+  --badge-border:rgba(255,255,0,.6);--got-it:#00ff00;--missed:#ff4444;
+  --shadow:none;font-size:17px;
+  --written-bg:rgba(100,180,255,.08);--written-border:#60b0ff;
+  --written-accent:#80c8ff;--written-label:#60b0ff;
+}
+
+/* ── Fixed header wrapper ──────────────────────────────────────────────── */
+#fixed-header{position:fixed;top:0;left:0;right:0;z-index:200}
+
+/* ── Nav ───────────────────────────────────────────────────────────────── */
+#top-nav{
+  min-height:var(--nav-h);
+  background:rgba(13,17,23,.93);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid rgba(48,54,61,.6);
+  box-shadow:0 2px 24px rgba(0,0,0,.45);
+  display:flex;flex-wrap:wrap;align-items:center;padding:7px 18px;gap:8px;
+}
+body.theme-light #top-nav{
+  background:rgba(246,248,250,.96);border-bottom-color:rgba(208,215,222,.9);
+  box-shadow:0 2px 14px rgba(0,0,0,.08);
+}
+body.theme-sepia  #top-nav{background:rgba(244,236,216,.96);border-bottom-color:rgba(212,197,160,.8)}
+body.theme-hc #top-nav{background:#000;border-bottom:2px solid #fff;box-shadow:none}
+
+.nav-title{
+  font-weight:700;color:var(--accent);flex-shrink:0;font-size:.9rem;
+  letter-spacing:-.01em;padding-right:12px;
+  border-right:1px solid rgba(255,255,255,.1);margin-right:2px;
+}
+body.theme-light .nav-title{border-right-color:rgba(0,0,0,.12)}
+body.theme-sepia  .nav-title{border-right-color:rgba(0,0,0,.15)}
+body.theme-hc .nav-title{border-right-color:#fff}
+
+.nav-sections{
+  display:flex;align-items:center;gap:4px;flex:1;overflow-x:auto;
+  white-space:nowrap;padding:2px 0;min-width:0;scrollbar-width:none;
+}
+.nav-sections::-webkit-scrollbar{display:none}
+
+.nav-btn{
+  padding:4px 11px;border-radius:20px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  color:var(--muted);font-size:.73rem;cursor:pointer;flex-shrink:0;
+  transition:all .18s;text-decoration:none;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.nav-btn:hover{background:rgba(233,69,96,.13);border-color:rgba(233,69,96,.4);color:var(--accent)}
+body.theme-light .nav-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.09)}
+body.theme-light .nav-btn:hover{background:rgba(9,105,218,.09);border-color:rgba(9,105,218,.35);color:var(--accent)}
+body.theme-sepia  .nav-btn{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}
+body.theme-hc .nav-btn{background:transparent;border-color:#555;color:#ccc}
+body.theme-hc .nav-btn:hover{border-color:#ffff00;color:#ffff00}
+
+.nav-btn .sec-prog{
+  font-size:.62rem;background:rgba(233,69,96,.18);
+  color:var(--accent);padding:1px 5px;border-radius:10px;font-weight:600;
+}
+
+.nav-controls{display:flex;align-items:center;gap:5px;flex-shrink:0;margin-left:auto}
+
+/* ── Mode button group ─────────────────────────────────────────────────── */
+.mode-btns{
+  display:flex;gap:2px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:3px;flex-shrink:0;
+}
+body.theme-light .mode-btns{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1)}
+body.theme-sepia  .mode-btns{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.12)}
+body.theme-hc .mode-btns{border-color:#fff;background:transparent}
+
+.mode-btn{
+  padding:5px 11px;border:none;border-radius:7px;
+  background:transparent;color:var(--muted);
+  font-size:.75rem;cursor:pointer;transition:all .18s;white-space:nowrap;
+}
+.mode-btn:hover:not(.active){background:rgba(255,255,255,.08);color:var(--text)}
+.mode-btn.active{
+  background:var(--accent);color:#fff;font-weight:600;
+  box-shadow:0 2px 10px rgba(233,69,96,.5);
+}
+body.theme-light .mode-btn:hover:not(.active){background:rgba(0,0,0,.06)}
+body.theme-light .mode-btn.active{box-shadow:0 2px 8px rgba(9,105,218,.3)}
+body.theme-hc .mode-btn.active{box-shadow:none;outline:1px solid #ffff00}
+
+/* ── Nav icon buttons (stats / print / reset) ──────────────────────────── */
+.nav-icon-btn{
+  padding:5px 10px;border-radius:8px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  color:var(--muted);font-size:.76rem;cursor:pointer;
+  transition:all .18s;white-space:nowrap;flex-shrink:0;
+}
+.nav-icon-btn:hover{background:rgba(233,69,96,.1);border-color:rgba(233,69,96,.3);color:var(--accent)}
+body.theme-light .nav-icon-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:var(--muted)}
+body.theme-light .nav-icon-btn:hover{background:rgba(9,105,218,.08);border-color:rgba(9,105,218,.3);color:var(--accent)}
+body.theme-sepia  .nav-icon-btn{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1);color:var(--muted)}
+body.theme-hc .nav-icon-btn{background:transparent;border-color:#aaa;color:#ccc}
+#reset-btn.nav-icon-btn{color:var(--wrong);border-color:rgba(248,81,73,.3)}
+#reset-btn.nav-icon-btn:hover{background:rgba(248,81,73,.12);border-color:var(--wrong);color:var(--wrong)}
+
+/* ── Theme selector ────────────────────────────────────────────────────── */
+.theme-select{
+  padding:5px 8px;border-radius:8px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  color:var(--muted);font-size:.76rem;cursor:pointer;transition:all .18s;
+}
+.theme-select:hover{border-color:rgba(233,69,96,.3);color:var(--text)}
+body.theme-light .theme-select{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:var(--text)}
+body.theme-sepia  .theme-select{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1);color:var(--text)}
+body.theme-hc .theme-select{background:#000;border-color:#fff;color:#fff}
+
+/* ── Stats panel ───────────────────────────────────────────────────────── */
+#stats-panel{
+  background:rgba(13,17,23,.96);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(48,54,61,.5);padding:12px 18px;display:none;
+}
+#stats-panel.open{display:block}
+body.theme-light #stats-panel{background:rgba(246,248,250,.98);border-bottom-color:rgba(208,215,222,.7)}
+body.theme-sepia  #stats-panel{background:rgba(244,236,216,.98);border-bottom-color:rgba(212,197,160,.6)}
+body.theme-hc #stats-panel{background:#000;border-bottom:1px solid #fff}
+.stats-grid{display:flex;gap:24px;flex-wrap:wrap;font-size:.85rem}
+.stat-item{display:flex;flex-direction:column;align-items:center}
+.stat-val{font-size:1.35rem;font-weight:700;color:var(--accent)}
+.stat-label{color:var(--muted);font-size:.7rem;margin-top:2px}
+
+/* ── Filter bar ────────────────────────────────────────────────────────── */
+#filter-bar{
+  background:rgba(10,14,20,.9);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(48,54,61,.4);
+  display:flex;gap:6px;padding:8px 18px;overflow-x:auto;white-space:nowrap;
+  scrollbar-width:none;
+}
+#filter-bar::-webkit-scrollbar{display:none}
+body.theme-light #filter-bar{background:rgba(240,244,248,.93);border-bottom-color:rgba(208,215,222,.6)}
+body.theme-sepia  #filter-bar{background:rgba(238,228,206,.93);border-bottom-color:rgba(212,197,160,.5)}
+body.theme-hc #filter-bar{background:#000;border-bottom:1px solid #fff}
+
+.filter-btn{
+  padding:5px 14px;border-radius:20px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  color:var(--muted);font-size:.76rem;cursor:pointer;flex-shrink:0;
+  transition:all .18s;white-space:nowrap;
+}
+.filter-btn:hover:not(.active){
+  background:rgba(233,69,96,.08);border-color:rgba(233,69,96,.3);color:var(--text);
+}
+.filter-btn.active{
+  background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
+  box-shadow:0 2px 10px rgba(233,69,96,.4);
+}
+body.theme-light .filter-btn{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08);color:var(--muted)}
+body.theme-light .filter-btn:hover:not(.active){background:rgba(9,105,218,.07);border-color:rgba(9,105,218,.25)}
+body.theme-light .filter-btn.active{box-shadow:0 2px 10px rgba(9,105,218,.25)}
+body.theme-sepia  .filter-btn{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1);color:var(--muted)}
+body.theme-hc .filter-btn{background:transparent;border-color:#555;color:#ccc}
+body.theme-hc .filter-btn.active{background:#ffff00;color:#000;border-color:#ffff00;box-shadow:none}
+
+/* ── Main layout ───────────────────────────────────────────────────────── */
+main{max-width:var(--content-width,880px);margin:0 auto;padding:120px 16px 80px;
+     font-size:var(--main-fs,15px)}
+/* ^^ top padding + scroll-margin set precisely by JS updateMainPadding() */
+.exam-section{scroll-margin-top:120px;margin-bottom:48px}
+.section-title{font-size:1.05rem;font-weight:700;color:var(--accent);
+  border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px}
+.q-count{font-weight:400;font-size:.82rem;color:var(--muted)}
+.section-progress-bar{flex:1;height:6px;border-radius:3px;
+  background:var(--progress-bg);overflow:hidden;max-width:120px}
+.section-progress-fill{height:100%;background:var(--correct);
+  border-radius:3px;transition:width .3s}
+
+/* ── Question card — article flow (no boxes, typography-driven) ─────────── */
+.qcard{
+  background:transparent;border:none;border-radius:0;
+  border-bottom:1px solid rgba(48,54,61,.28);
+  padding:30px 0 26px;margin-bottom:0;
+  transition:opacity .2s;
+}
+body.theme-light .qcard{border-bottom-color:rgba(208,215,222,.45)}
+body.theme-sepia  .qcard{border-bottom-color:rgba(212,197,160,.5)}
+body.theme-hc .qcard{border-bottom:1px solid #444}
+.qcard:last-child{border-bottom:none}
+.qcard.filtered-out{display:none}
+/* Starred: left accent stripe */
+.qcard.starred-card{padding-left:14px;border-left:3px solid var(--star-active)}
+
+.qcard-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.q-num{
+  font-size:.62rem;color:var(--accent);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;flex-shrink:0;
+  opacity:.75;
+}
+.qcard-badges{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+.topic-badge,.type-badge,.img-needed-badge{padding:2px 8px;border-radius:12px;
+  font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.topic-badge{background:var(--badge-bg);border:1px solid var(--badge-border);color:var(--accent)}
+.type-badge{background:rgba(100,100,200,.1);border:1px solid rgba(100,100,200,.25);color:#9898e8}
+.img-needed-badge{background:rgba(240,180,40,.1);border:1px solid rgba(240,180,40,.25);
+  color:#c09000;cursor:help}
+.star-btn{background:none;border:none;cursor:pointer;font-size:1.05rem;
+  color:var(--muted);padding:2px 4px;line-height:1;flex-shrink:0;
+  transition:color .15s,transform .15s}
+.star-btn:hover{color:var(--star-active);transform:scale(1.2)}
+.star-btn.starred{color:var(--star-active)}
+.q-image{margin:12px 0;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.q-image img{max-width:100%;display:block}
+/* Question text — large, readable, the anchor of each item */
+.q-text{
+  font-size:1.05em;line-height:1.75;margin-bottom:14px;direction:ltr;
+  color:var(--text);font-weight:400;
+}
+
+/* ── Options — clean, minimal ────────────────────────────────────────────── */
+.opts{list-style:none;margin-bottom:4px}
+.opt{
+  padding:7px 12px;margin:3px 0;border-radius:6px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  font-size:.92em;cursor:pointer;transition:all .15s;direction:ltr;
+  color:var(--text);
+}
+body.theme-light .opt{background:rgba(0,0,0,.025);border-color:rgba(0,0,0,.06)}
+body.theme-sepia  .opt{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.08)}
+body.theme-hc .opt{background:transparent;border-color:#333}
+body.mode-test .opt:not(.answered-opt):hover{
+  border-color:var(--accent);background:rgba(233,69,96,.07)}
+.opt.opt-correct{
+  background:rgba(63,185,80,.1);border-color:rgba(63,185,80,.3);
+  color:var(--correct);font-weight:600}
+.opt.opt-wrong{
+  background:rgba(248,81,73,.1);border-color:rgba(248,81,73,.3);color:var(--wrong)}
+body.mode-study .opt.is-correct{
+  background:rgba(63,185,80,.09);border-color:rgba(63,185,80,.28);color:var(--correct)}
+
+/* ── Answer block — flows as natural continuation of question ──────────── */
+.answer-block{margin-top:18px;padding-top:14px;border-top:1px solid rgba(48,54,61,.2);
+  display:none}
+body.theme-light .answer-block{border-top-color:rgba(208,215,222,.4)}
+.answer-block.visible{display:block}
+
+/* Answer reveal — just a label, no pill/chip */
+.answer-reveal{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.85rem;font-weight:700;
+  color:var(--correct);margin-bottom:14px;
+  padding:0;background:none;border:none;letter-spacing:.02em;
+}
+
+/* Section label above explanation */
+.exp-label{
+  font-size:.6rem;color:var(--accent);letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:8px;opacity:.65;
+}
+
+/* Explanation — Amiri, full-width prose, no left border */
+.explanation-ar{
+  font-family:var(--arabic-font);
+  line-height:2.25;font-size:1.05em;
+  color:var(--exp-color);
+  direction:rtl;padding:0;border:none;
+  text-align:justify;text-align-last:right;
+}
+body.theme-light .explanation-ar{--exp-color:rgba(31,35,40,.86)}
+body.theme-sepia  .explanation-ar{--exp-color:rgba(67,52,34,.85)}
+body.theme-hc .explanation-ar{--exp-color:#fff}
+.explanation-ar p{margin-bottom:.65em}
+.explanation-ar p:last-child{margin-bottom:0}
+
+/* ── Show buttons ────────────────────────────────────────────────────────── */
+.show-exp-btn,.show-answer-btn{
+  display:none;margin-top:12px;padding:6px 16px;
+  border-radius:6px;background:transparent;
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--muted);cursor:pointer;font-size:.84rem;transition:all .16s;
+}
+.show-exp-btn:hover,.show-answer-btn:hover{border-color:var(--accent);color:var(--accent)}
+body.theme-light .show-exp-btn,body.theme-light .show-answer-btn{border-color:rgba(0,0,0,.15)}
+/* Show Explanation only after the question has been answered */
+body.mode-test .qcard[data-answered] .show-exp-btn{display:inline-block}
+body.mode-test .show-answer-btn{display:inline-block}
+
+/* ── Self-assess (written) ───────────────────────────────────────────────── */
+.self-assess{margin-top:14px;display:flex;gap:8px}
+.got-it-btn{padding:5px 14px;border-radius:6px;background:transparent;
+  border:1px solid rgba(63,185,80,.4);color:var(--got-it);cursor:pointer;font-size:.82rem;
+  transition:background .15s}
+.missed-btn{padding:5px 14px;border-radius:6px;background:transparent;
+  border:1px solid rgba(248,81,73,.4);color:var(--missed);cursor:pointer;font-size:.82rem;
+  transition:background .15s}
+.got-it-btn:hover{background:rgba(63,185,80,.12)}
+.missed-btn:hover{background:rgba(248,81,73,.12)}
+
+/* ── Matching table ─────────────────────────────────────────────────────── */
+.matching-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}
+.matching-table td{padding:6px 10px;vertical-align:middle}
+.match-left{color:var(--text);width:55%}
+.match-right{width:45%}
+.match-select{width:100%;padding:5px 8px;border-radius:6px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  font-size:.88rem;cursor:pointer}
+.match-row.match-correct .match-left{color:var(--correct)}
+.match-row.match-wrong   .match-left{color:var(--wrong)}
+.check-match-btn{padding:7px 15px;border-radius:6px;background:var(--surface);
+  border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:.86rem}
+.check-match-btn:hover{border-color:var(--accent)}
+
+/* (reset-btn styling now in .nav-icon-btn + #reset-btn.nav-icon-btn override) */
+
+/* ── Responsive / Mobile ────────────────────────────────────────────────── */
+@media(max-width:600px){
+  /* Nav: single scrollable row — no wrapping, no page overflow */
+  #top-nav{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    padding:5px 10px;gap:4px;scrollbar-width:none;min-height:var(--nav-h)}
+  #top-nav::-webkit-scrollbar{display:none}
+  .nav-title{font-size:.78rem;white-space:nowrap;flex-shrink:0}
+  .nav-sections{flex-shrink:1;min-width:0}
+  .nav-controls{flex-shrink:0;gap:4px}
+  .mode-btn{padding:4px 7px;font-size:.69rem;white-space:nowrap}
+  .nav-btn{font-size:.7rem;padding:3px 7px}
+  .nav-icon-btn{padding:4px 8px;font-size:.72rem}
+
+  /* Content */
+  .qcard{padding:22px 0 18px}
+  main{padding:12px 14px 40px}
+  .stats-grid{gap:12px}
+  .settings-row{gap:14px}
+  .setting-block{min-width:110px}
+}
+
+/* ── Written answer block — English LTR, clean readable font ─────────────── */
+.written-answer{
+  margin-bottom:0;padding:0;background:none;border:none;border-radius:0;
+  direction:ltr;
+}
+.w-part{
+  display:flex;gap:10px;align-items:baseline;margin-bottom:.85em;
+  direction:ltr;  /* numbers always on the LEFT */
+}
+.w-part:last-child{margin-bottom:0}
+.w-label{
+  font-family:'Segoe UI',system-ui,sans-serif;
+  font-size:1em;font-weight:700;color:var(--written-label);
+  flex-shrink:0;min-width:24px;
+}
+.w-text{
+  font-family:'Segoe UI',system-ui,sans-serif;
+  font-size:1.06em;line-height:1.8;
+  color:var(--text);font-weight:400;
+  text-align:left;
+}
+.w-text strong{color:var(--written-label);font-weight:700}
+/* Intro line — same readability as numbered items, just slightly smaller */
+.w-intro .w-text{font-size:.97em}
+
+/* ── Rich explanation formatting ────────────────────────────────────────── */
+.exp-h{
+  font-family:var(--arabic-font);font-size:.95em;font-weight:700;
+  color:var(--accent);margin:10px 0 4px;padding:0;border:none;
+  display:block;letter-spacing:-.01em;
+}
+.exp-em{font-style:italic;color:var(--written-accent);font-weight:400}
+.exp-q{
+  display:block;border-right:3px solid rgba(233,69,96,.35);
+  padding:4px 10px 4px 0;margin:8px 0;
+  font-style:normal;opacity:.82;color:var(--text);
+  text-align:justify;text-align-last:right;
+}
+body.theme-light .exp-q,body.theme-sepia .exp-q{border-right-color:rgba(9,105,218,.3)}
+.exp-term{
+  background:rgba(233,69,96,.12);color:var(--accent);
+  border-radius:3px;padding:0 4px;font-weight:600;
+  font-style:normal;
+}
+body.theme-light .exp-term{background:rgba(9,105,218,.1);color:var(--accent)}
+
+/* ── Settings panel ──────────────────────────────────────────────────────── */
+#settings-panel{
+  background:rgba(13,17,23,.97);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(48,54,61,.5);padding:12px 18px;display:none;
+}
+#settings-panel.open{display:block}
+body.theme-light #settings-panel{background:rgba(246,248,250,.98);border-bottom-color:rgba(208,215,222,.7)}
+body.theme-sepia  #settings-panel{background:rgba(244,236,216,.98);border-bottom-color:rgba(212,197,160,.6)}
+body.theme-hc #settings-panel{background:#000;border-bottom:1px solid #fff}
+.settings-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.setting-block{display:flex;flex-direction:column;gap:6px;min-width:130px}
+.setting-label{font-size:.65rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+/* Font-size step buttons */
+.fs-btns{display:flex;gap:3px}
+.fs-btn{
+  padding:4px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);color:var(--muted);cursor:pointer;
+  font-size:var(--_fs,12px);transition:all .16s;line-height:1;
+}
+.fs-btn[data-fs="s"]{--_fs:11px}
+.fs-btn[data-fs="m"]{--_fs:13px}
+.fs-btn[data-fs="l"]{--_fs:15px}
+.fs-btn[data-fs="xl"]{--_fs:17px}
+.fs-btn.active,.fs-btn:hover{background:rgba(233,69,96,.15);border-color:rgba(233,69,96,.4);color:var(--accent)}
+body.theme-light .fs-btn{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}
+/* Width slider */
+.sett-range{
+  width:100%;accent-color:var(--accent);cursor:pointer;
+  height:4px;border-radius:2px;
+}
+.sett-val{font-size:.7rem;color:var(--muted)}
+/* Font select */
+.sett-select{
+  padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.09);color:var(--muted);
+  font-size:.76rem;cursor:pointer;
+}
+body.theme-light .sett-select{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:var(--text)}
+/* Color swatches */
+.color-swatches{display:flex;gap:6px;flex-wrap:wrap}
+.color-sw{
+  width:22px;height:22px;border-radius:50%;cursor:pointer;
+  border:2px solid transparent;transition:all .16s;flex-shrink:0;
+}
+.color-sw.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(233,69,96,.3)}
+.color-sw:hover{transform:scale(1.15)}
+
+/* ── Marker mode ─────────────────────────────────────────────────────────── */
+body.mode-marker .opt.is-correct{
+  background:rgba(255,230,0,.22);border:2px solid #ffe000 !important;
+  color:#ffe000;font-weight:700;
+  box-shadow:0 0 0 2px rgba(255,230,0,.12)}
+body.mode-marker .opt:not(.is-correct){opacity:.45}
+/* Test mode: hide explanation by default — only show after clicking Show Explanation */
+body.mode-test .explanation-ar:not(.exp-revealed),
+body.mode-test .exp-label:not(.exp-revealed){display:none}
+
+body.mode-marker .answer-block{display:block}
+body.mode-marker .explanation-ar,
+body.mode-marker .exp-label{display:none!important}
+body.mode-marker .show-exp-btn,
+body.mode-marker .show-answer-btn,
+body.mode-marker .self-assess{display:none!important}
+/* Study mode: always show answer blocks (JS also handles this) */
+/* Study mode: auto-show all answer blocks (MCQ + written) */
+body.mode-study .qcard .answer-block{display:block}
+
+/* ── Print protection — blank page on any print attempt ─────────────────── */
+@media print{
+  html,body{display:none!important;visibility:hidden!important}
+}
+
+/* ── Annotate system ─────────────────────────────────────────────────────── */
+.qcard{position:relative;overflow:hidden}
+.qcard-canvas{
+  position:absolute;top:0;left:0;width:100%;
+  pointer-events:none;z-index:10;border-radius:inherit;touch-action:none
+}
+body.mode-annotate .qcard-canvas{pointer-events:auto;cursor:crosshair}
+body.mode-annotate.tool-erase .qcard-canvas{cursor:cell}
+body.mode-annotate.tool-pan .qcard-canvas{cursor:grab}
+#annotate-bar{
+  display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:40px;padding:8px 18px;gap:10px;align-items:center;
+  z-index:500;box-shadow:0 4px 24px rgba(0,0,0,.35);backdrop-filter:blur(12px)
+}
+body.mode-annotate #annotate-bar{display:flex}
+.ann-tool-btn{
+  background:none;border:1.5px solid transparent;border-radius:50%;
+  width:36px;height:36px;font-size:16px;cursor:pointer;color:var(--text);
+  transition:background .15s,border-color .15s
+}
+.ann-tool-btn:hover{background:var(--border)}
+.ann-tool-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.ann-sep{width:1px;height:24px;background:var(--border);flex-shrink:0}
+.ann-color{
+  width:22px;height:22px;border-radius:50%;border:2px solid transparent;
+  cursor:pointer;transition:transform .15s;flex-shrink:0
+}
+.ann-color.active{border-color:var(--text);transform:scale(1.2)}
+.ann-width{width:80px;accent-color:var(--accent);cursor:pointer}
+.ann-action-btn{
+  background:none;border:1.5px solid var(--border);border-radius:8px;
+  padding:4px 10px;font-size:12px;color:var(--muted);cursor:pointer
+}
+.ann-action-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ann-clear-btn:hover{border-color:#e74c3c!important;color:#e74c3c!important}
+.sticky-note-btn{
+  background:none;border:none;cursor:pointer;font-size:14px;
+  opacity:.5;transition:opacity .15s;margin-left:4px;padding:2px
+}
+.sticky-note-btn:hover,.sticky-note-btn.has-note{opacity:1}
+.sticky-note{
+  display:none;position:absolute;right:0;top:0;width:220px;height:170px;
+  background:#fffde7;border:1px solid #f0e060;border-radius:8px;z-index:50;
+  box-shadow:3px 3px 12px rgba(0,0,0,.22);flex-direction:column;overflow:hidden;
+  resize:both;min-width:160px;min-height:120px;max-width:480px;max-height:480px
+}
+.note-mini-bar{display:flex;align-items:center;gap:3px;flex:1;padding:1px 3px;overflow:hidden}
+.nc{width:13px;height:13px;border-radius:50%;cursor:pointer;border:1.5px solid rgba(0,0,0,.2);flex-shrink:0;transition:transform .1s}
+.nc.act{border-color:#333;transform:scale(1.2)}
+.nw{width:44px;height:3px;cursor:pointer;accent-color:#555;flex-shrink:0}
+.ne,.nu{background:none;border:none;cursor:pointer;font-size:12px;padding:1px 3px;color:#333;line-height:1;border-radius:2px}
+.ne:hover,.nu:hover{background:rgba(0,0,0,.12)}
+.ne.erasing{background:rgba(0,0,0,.18);outline:1px solid #555}
+.sticky-note.visible{display:flex}
+.sticky-note-header{
+  background:#f9e400;display:flex;justify-content:flex-end;padding:3px 6px
+}
+.note-close-btn{background:none;border:none;cursor:pointer;font-size:14px;color:#555;line-height:1}
+.sticky-canvas{flex:1;width:100%;cursor:crosshair;touch-action:none;display:block}
+.ann-sett-btn{
+  padding:4px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);color:var(--muted);cursor:pointer;
+  font-size:.76rem;transition:all .16s;line-height:1
+}
+.ann-sett-btn.active{background:rgba(233,69,96,.15);border-color:rgba(233,69,96,.4);color:var(--accent)}
+body.theme-light .ann-sett-btn{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}
+/* === CUSTOM SELECTION POPUP === */
+#sel-popup{
+  display:none;position:fixed;z-index:700;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:28px;padding:5px 12px;gap:6px;align-items:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.45);backdrop-filter:blur(14px);
+  transform:translateX(-50%);pointer-events:auto;
+  user-select:none;-webkit-user-select:none;
+}
+#sel-popup.visible{display:flex}
+.sel-hl-dot{
+  width:20px;height:20px;border-radius:50%;
+  cursor:pointer;border:2px solid transparent;flex-shrink:0;
+  transition:transform .15s,border-color .12s;
+}
+.sel-hl-dot:hover{transform:scale(1.3)}
+.sel-sep2{width:1px;height:18px;background:var(--border);flex-shrink:0}
+.sel-btn{
+  background:none;border:none;cursor:pointer;font-size:13px;
+  color:var(--muted);padding:2px 7px;border-radius:6px;
+  transition:all .15s;white-space:nowrap;
+}
+.sel-btn:hover{background:var(--border);color:var(--text)}
+.sel-remove-btn:hover{color:#e74c3c!important}
+mark.hl-yellow{background:rgba(255,220,0,.45);color:inherit;border-radius:2px}
+mark.hl-green{background:rgba(76,175,80,.38);color:inherit;border-radius:2px}
+mark.hl-blue{background:rgba(33,150,243,.35);color:inherit;border-radius:2px}
+mark.hl-pink{background:rgba(233,30,99,.30);color:inherit;border-radius:2px}
+</style>
+</head>
+<body class="mode-study theme-dark">
+
+<div id="fixed-header">
+<nav id="top-nav">
+  <span class="nav-title">📚 Physio Msk Written</span>
+  <div class="nav-sections"><a class="nav-btn" id="navbtn-msk_physio_practice_bank" href="#section-msk_physio_practice_bank">MSK Physio Practice Bank<span class="sec-prog">0/20</span></a></div>
+  <div class="nav-controls">
+    <button id="sett-toggle" class="nav-icon-btn" onclick="toggleSettings()">&#9881;&#65039; Settings</button>
+    <button id="stats-toggle" class="nav-icon-btn" onclick="toggleStats()">&#128200; Stats</button>
+    <div class="mode-btns">
+      <button class="mode-btn active" id="mode-btn-study" onclick="setMode('study')">&#128214; Study</button>
+      <button class="mode-btn" id="mode-btn-test" onclick="setMode('test')">&#9999;&#65039; Test</button>
+      <button class="mode-btn" id="mode-btn-marker" onclick="setMode('marker')">&#128397; Marker</button>
+      <button class="mode-btn" id="mode-btn-annotate" onclick="setMode('annotate')">&#9998; Annotate</button>
+    </div>
+    <select id="theme-select" class="theme-select" onchange="changeTheme(this)" title="Theme">
+      <option value="dark">&#127769; Dark</option>
+      <option value="light">&#9728;&#65039; Light</option>
+      <option value="sepia">&#128220; Sepia</option>
+      <option value="hc">&#11035; H-Contrast</option>
+    </select>
+    <button id="fs-btn" class="nav-icon-btn" onclick="toggleFullscreen()" title="Fullscreen">&#x26F6; Fullscreen</button>
+    <button id="reset-btn" class="nav-icon-btn" onclick="resetProgress()">&#8635; Reset</button>
+  </div>
+</nav>
+
+<div id="stats-panel">
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-val" id="stat-total">0</span><span class="stat-label">Total</span></div>
+    <div class="stat-item"><span class="stat-val" id="stat-ans">0</span><span class="stat-label">Answered</span></div>
+    <div class="stat-item"><span class="stat-val" id="stat-correct">0</span><span class="stat-label">Correct</span></div>
+    <div class="stat-item"><span class="stat-val" id="stat-wrong">0</span><span class="stat-label">Wrong</span></div>
+    <div class="stat-item"><span class="stat-val" id="stat-pct">0%</span><span class="stat-label">Done</span></div>
+  </div>
+</div>
+
+<div id="settings-panel">
+  <div class="settings-row">
+    <div class="setting-block">
+      <div class="setting-label">Font Size</div>
+      <div class="fs-btns">
+        <button class="fs-btn" data-fs="s"  onclick="changeFontSize('s')">A</button>
+        <button class="fs-btn active" data-fs="m" onclick="changeFontSize('m')">A</button>
+        <button class="fs-btn" data-fs="l"  onclick="changeFontSize('l')">A</button>
+        <button class="fs-btn" data-fs="xl" onclick="changeFontSize('xl')">A</button>
+      </div>
+    </div>
+    <div class="setting-block" style="min-width:180px">
+      <div class="setting-label">Content Width &mdash; <span id="width-display">880px</span></div>
+      <input type="range" class="sett-range" id="width-range"
+             min="600" max="1200" step="40" value="880"
+             oninput="changeWidth(this)">
+    </div>
+    <div class="setting-block">
+      <div class="setting-label">Arabic Font</div>
+      <select class="sett-select" id="font-family-sel" onchange="changeFont(this)">
+        <option value="amiri">Amiri (Classic)</option>
+        <option value="noto">Noto Naskh</option>
+        <option value="cairo">Cairo</option>
+        <option value="tajawal">Tajawal</option>
+        <option value="system">System Default</option>
+      </select>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label">Explanation Color</div>
+      <div class="color-swatches" id="exp-color-swatches">
+        <button class="color-sw active" data-c="default" onclick="changeExpColor('default')"
+                style="background:rgba(230,237,243,.75)" title="Default"></button>
+        <button class="color-sw" data-c="warm" onclick="changeExpColor('warm')"
+                style="background:#e8d5a3" title="Warm"></button>
+        <button class="color-sw" data-c="cyan" onclick="changeExpColor('cyan')"
+                style="background:#90cdf4" title="Cyan"></button>
+        <button class="color-sw" data-c="gold" onclick="changeExpColor('gold')"
+                style="background:#f6d860" title="Gold"></button>
+        <button class="color-sw" data-c="mint" onclick="changeExpColor('mint')"
+                style="background:#9ae6b4" title="Mint"></button>
+      </div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label">Annotate</div>
+      <button id="palm-reject-btn" class="ann-sett-btn active" onclick="togglePalmReject(this)"
+              title="Reject large touch contacts (palm) — keeps hand off canvas while pen writes">
+        &#128586; Palm Reject: ON
+      </button>
+    </div>
+    <div class="setting-block" style="min-width:180px">
+      <div class="setting-label">Stroke Smoothing &mdash; <span id="ann-smooth-display">80%</span></div>
+      <input type="range" class="sett-range" id="ann-smooth-range"
+             min="0" max="100" step="5" value="80"
+             oninput="changeAnnSmooth(this)"
+             title="0% = sharp lines, 100% = full bezier smoothing">
+    </div>
+  </div>
+</div>
+
+<div id="filter-bar">
+  <button class="filter-btn active" data-filter="all" onclick="applyFilter('all')">All (<span id="fc-all">0</span>)</button>
+  <button class="filter-btn" data-filter="unanswered" onclick="applyFilter('unanswered')">Unanswered (<span id="fc-unanswered">0</span>)</button>
+  <button class="filter-btn" data-filter="correct" onclick="applyFilter('correct')">&#10003; Correct (<span id="fc-correct">0</span>)</button>
+  <button class="filter-btn" data-filter="wrong" onclick="applyFilter('wrong')">&#10007; Wrong (<span id="fc-wrong">0</span>)</button>
+  <button class="filter-btn" data-filter="starred" onclick="applyFilter('starred')">&#9733; Starred (<span id="fc-starred">0</span>)</button>
+</div>
+</div>
+
+<div id="annotate-bar">
+  <button class="ann-tool-btn active" data-tool="pen" onclick="setAnnTool('pen')" title="Pen">&#9998;</button>
+  <button class="ann-tool-btn" data-tool="erase" onclick="setAnnTool('erase')" title="Erase">&#11036;</button>
+  <button class="ann-tool-btn" data-tool="pan" onclick="setAnnTool('pan')" title="Pan / scroll (touch moves page)">&#9995;</button>
+  <div class="ann-sep"></div>
+  <div class="ann-color active" data-color="#e74c3c" style="background:#e74c3c" onclick="setAnnColor(this)" title="Red"></div>
+  <div class="ann-color" data-color="#2980b9" style="background:#2980b9" onclick="setAnnColor(this)" title="Blue"></div>
+  <div class="ann-color" data-color="#27ae60" style="background:#27ae60" onclick="setAnnColor(this)" title="Green"></div>
+  <div class="ann-color" data-color="#f39c12" style="background:#f39c12" onclick="setAnnColor(this)" title="Orange"></div>
+  <div class="ann-color" data-color="#8e44ad" style="background:#8e44ad" onclick="setAnnColor(this)" title="Purple"></div>
+  <div class="ann-sep"></div>
+  <input class="ann-width" type="range" min="1" max="10" value="3" oninput="setAnnWidth(this)" title="Pen width">
+  <div class="ann-sep"></div>
+  <button class="ann-action-btn" onclick="annUndo()" title="Undo">&#8617;</button>
+  <button class="ann-action-btn" onclick="annRedo()" title="Redo">&#8618;</button>
+  <div class="ann-sep"></div>
+  <button class="ann-action-btn ann-clear-btn" onclick="clearAllAnnotations()">Clear All</button>
+</div>
+<div id="sel-popup">
+  <div class="sel-hl-dot" style="background:#ffd700" title="Highlight Yellow" onclick="selHighlight('yellow')"></div>
+  <div class="sel-hl-dot" style="background:#4caf50" title="Highlight Green"  onclick="selHighlight('green')"></div>
+  <div class="sel-hl-dot" style="background:#2196f3" title="Highlight Blue"   onclick="selHighlight('blue')"></div>
+  <div class="sel-hl-dot" style="background:#e91e63" title="Highlight Pink"   onclick="selHighlight('pink')"></div>
+  <div class="sel-sep2"></div>
+  <button class="sel-btn sel-remove-btn" id="sel-remove-btn" onclick="selRemoveHighlight()" title="Remove highlight">&#10006;</button>
+  <button class="sel-btn" onclick="selCopy()" title="Copy">&#128203;</button>
+  <button class="sel-btn" onclick="selSearch()" title="Search on Google">&#128269;</button>
+</div>
+
+<main>
+<section id="section-msk_physio_practice_bank" class="exam-section">
+  <h2 class="section-title">
+    MSK Physio Practice Bank
+    <span class="q-count">(20 questions)</span>
+    <div class="section-progress-bar">
+      <div class="section-progress-fill" id="secfill-msk_physio_practice_bank" style="width:0%"></div>
+    </div>
+  </h2>
+  
+<div class="qcard" data-id="physio_practice_q001" data-type="written" data-idx="1">
+<canvas class="qcard-canvas" data-qid="physio_practice_q001"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q001">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q001" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q1</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q001" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q001" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Compare between eccrine and apocrine sweat glands regarding: distribution, period of functioning, type of secretion, regulation, and nerve supply.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q001">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q001">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Eccrine Sweat Glands:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Distribution: throughout the entire body</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Period of functioning: active throughout life (from birth)</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Type of secretion: clear + watery</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Regulation: nervous control — regulates body temperature + active during <br>emotion</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Nerve supply: sympathetic cholinergic fibers<br><strong>Apocrine Sweat Glands:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Distribution: 3 limited areas (axilla + pubis + areola)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Period of functioning: active starting at puberty</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Type of secretion: thick + milky</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Regulation: hormonal control — active only during emotional conditions (no <br>role in temperature regulation)</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Nerve supply: sympathetic adrenergic fibers</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q001">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q001">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">مقارنة الغدد العرقية</h4><p>ببساطة عشان تفتكرهم في الامتحان: الغدد الـ <em class="exp-em">Eccrine</em> هي غدد العرق العادية الموجودة في كل الجسم، وشغالة من يوم  ما نتولد. هدفها الأساسي هو <div class="exp-q">تنظيم درجة حرارة الجسم</div>، عشان كده إفرازها بيكون  خفيف ومائي (Clear and watery). التريكة اللي بتيجي كتير في الـ MCQs إن التغذية  العصبية بتاعتها بتكون <strong>Sympathetic cholinergic fibers</strong> (استثناء مهم جداً في  الفسيولوجي).</p><p>أما الغدد الـ <em class="exp-em">Apocrine</em>، دي موجودة في أماكن محددة بس زي الإبط والعانة  (axilla, pubis, areola)، ومش بتشتغل غير عند البلوغ لأنها تحت تحكم هرموني.  إفرازها بيكون سميك (Thick and milky) ولها دور في الاستجابة للانفعالات العاطفية  فقط، ملهاش دعوة بحرارة الجسم. التغذية العصبية بتاعتها عادية **Sympathetic  adrenergic fibers**. لما البكتيريا بتشتغل على الإفراز ده بتعمل ريحة العرق  المعروفة المرتبطة بـ <mark class="exp-term">Body odor</mark>.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q002" data-type="written" data-idx="2">
+<canvas class="qcard-canvas" data-qid="physio_practice_q002"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q002">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q002" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q2</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q002" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q002" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Illustrate the effects of stimuli of different strength on the contraction of whole skeletal muscle.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q002">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q002">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Basis of Graded Muscle Response:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Whole skeletal muscle consists of multiple motor units</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Different motor units possess varying excitation thresholds<br><strong>Effects of 5 Stimulus Strengths:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Sub-threshold stimulus → excites 0 motor units → no contraction</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Threshold (minimal) stimulus → excites most excitable motor units → weak <br>contraction</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Supra-threshold stimulus → excites progressively more motor units → stronger<br>contraction</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Maximal stimulus → excites all motor units → strongest maximum contraction</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Supra-maximal stimulus → no additional motor units available → contraction <br>magnitude equals maximal response</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q002">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q002">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">استجابة العضلة الكاملة لقوة المحفز</h4><p>العضلة الهيكلية الكاملة <em class="exp-em">لا تخضع</em> لقانون &quot;الكل أو اللا شيء&quot; اللي بيطبق على  الليفة العضلية أو العصبية الواحدة. العضلة بتتكون من وحدات حركية كتير جداً، وكل  وحدة ليها عتبة إثارة مختلفة عن التانية.  عشان كده، لما بنزود قوة المحفز، بنعمل عملية اسمها <div class="exp-q">Motor unit recruitment</div> أو تجنيد لوحدات حركية أكتر. لو المحفز ضعيف جداً (Sub-threshold) مش هيحصل أي انقباض. ولما نوصل لأول عتبة  (Threshold) بيحصل انقباض ضعيف. كل ما المحفز يزيد، وحدات أكتر بتشارك والانقباض  <strong>يقوى تدريجياً</strong>.  أخيراً، لما نوصل للـ (Maximal stimulus)، كل الوحدات الحركية بتكون اشتغلت وبنوصل لأقصى قوة انقباض، وأي زيادة بعد كده (Supra-maximal) مش هتزود القوة لأن مفيش  وحدات باقية، وده مهم لحماية العضلة من الـ <mark class="exp-term">Muscle tear</mark>.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q003" data-type="written" data-idx="3">
+<canvas class="qcard-canvas" data-qid="physio_practice_q003"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q003">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q003" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q3</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q003" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q003" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Differentiate between local (graded) potential and action potential.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q003">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q003">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Local (Graded) Potential:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Amplitude: proportional to stimulus strength (graded)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Law: does not follow all-or-none law</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Propagation: not propagated (fades locally)</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Polarity: can be depolarizing or hyperpolarizing</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Summation: exhibits summation<br><strong>Action Potential:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Amplitude: independent of stimulus strength</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Law: follows all-or-none law</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Propagation: propagated unchanged in amplitude</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Polarity: always depolarizing</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Summation: summation not possible</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q003">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q003">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">الفرق بين الجهد الموضعي وجهد الفعل</h4><p>عشان نلخص الفروقات الأساسية ببساطة، الـ <em class="exp-em">Local potential</em> ده عبارة عن تغير  موضعي بيعتمد على قوة المحفز، يعني قوته متغيرة (Graded)، وممكن جداً يحصله  <div class="exp-q">Summation</div> (تراكم) لو المحفزات ورا بعض، وممكن يكون Depolarizing أو  Hyperpolarizing، بس الأهم إنه مابينتشرش لمسافات طويلة.</p><p>أما الـ <em class="exp-em">Action potential</em> فده بيخضع لقانون &quot;الكل أو اللا شيء&quot;، يعني قوته  ثابته وملهاش دعوة بقوة المحفز طالما عدينا عتبة الإثارة. وبينتشر على طول العصب  بدون ما يضعف أو يقل (Propagated unchanged). ودايماً بيكون Depolarizing، ومستحيل يحصله Summation نهائياً بسبب وجود فترة الـ <mark class="exp-term">Refractory period</mark> اللي بتحمي  العصب.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q004" data-type="written" data-idx="4">
+<canvas class="qcard-canvas" data-qid="physio_practice_q004"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q004">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q004" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q4</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q004" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q004" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Enumerate the phases of excitability following an action potential and describe the characteristics of each phase.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q004">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q004">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Absolute Refractory Period (ARP):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Excitability level: completely lost (zero excitability)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Stimulus requirement: no stimulus can elicit a response (regardless of <br>strength)</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">AP correlation: coincides with ascending limb + early descending limb (until<br>30% repolarization is complete)<br><strong>Relative Refractory Period (RRP):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Excitability level: recovering but still below normal</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Stimulus requirement: requires supra-threshold (stronger than normal) <br>stimulus</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">AP correlation: coincides with last 2/3 of descending limb (until beginning <br>of negative after-potential)<br><strong>Supernormal Phase:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Excitability level: greater than normal</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Stimulus requirement: sub-threshold stimulus can elicit a response</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">AP correlation: coincides with negative after-potential<br><strong>Subnormal Phase:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Excitability level: less than normal</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Stimulus requirement: requires supra-threshold (stronger than normal) <br>stimulus</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">AP correlation: coincides with positive after-potential (hyperpolarization)</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q004">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q004">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">مراحل تغير الاستثارة بعد جهد الفعل</h4><p>عشان تفهم إزاي العصب بيستجيب للمؤثرات المتتالية، بنقسم تغيرات الاستثارة لـ 4  مراحل أساسية: أولاً: الـ <em class="exp-em">Absolute Refractory Period</em> وفيها العصب بيفقد قدرته تماماً على  الاستجابة، يعني <div class="exp-q">Excitability is zero</div>، ومهما كانت قوة المحفز مش هيحصل  استجابة، ودي بتحصل وقت الـ Depolarization وبداية الـ Repolarization لحماية  العصب. ثانياً: الـ <em class="exp-em">Relative Refractory Period</em> وهنا العصب بيبدأ يفوق بس استثارته لسة أقل من الطبيعي، فبيحتاج محفز أقوى من المعتاد (Supra-threshold) عشان يشتغل. ثالثاً: الـ <em class="exp-em">Supernormal Phase</em> ودي مرحلة العصب فيها بيكون متحفز جداً (استثارة أعلى من الطبيعي)، لدرجة إن أي محفز ضعيف ممكن يشغله، ودي بتصاحب الـ ||Negative  after-potential||. أخيراً: الـ <em class="exp-em">Subnormal Phase</em> العصب هنا استثارته بتقل تاني (أقل من الطبيعي)،  وبيحتاج محفز قوي، ودي بتحصل مع الـ <mark class="exp-term">Positive after-potential</mark> أو مرحلة الـ  Hyperpolarization الزائدة.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q005" data-type="written" data-idx="5">
+<canvas class="qcard-canvas" data-qid="physio_practice_q005"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q005">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q005" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q5</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q005" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q005" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Enumerate the factors which decrease nerve excitability.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q005">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q005">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Pharmacological Factors (Nerve Stabilizers):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Local anesthetics (e.g., cocaine) → block voltage-gated Na⁺ channels → <br>prevent depolarization<br><strong>Electrolyte (Ionic) Imbalances:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Hypercalcemia (high ECF Ca²⁺) → stabilizes membrane → decreases Na⁺ <br>permeability</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Hypokalemia (low ECF K⁺) → increases K⁺ efflux → produces hyperpolarization<br><strong>Physical &amp; Environmental Factors:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Severe cooling → decreases blood supply → induces hypoxia + acidity</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Deep pressure → physically compresses nerve fibers → disrupts axonal <br>conduction</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Hypoxia (O₂ lack) → impairs nerve metabolism + decreases excitability<br><strong>Electrical Factors:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Strong anelectrotonus (anodal current) → adds positive charges to outer <br>surface → produces hyperpolarization (decreased excitability / nerve block)</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q005">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q005">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">مُثبطات استثارة العصب (Nerve Stabilizers)</h4><p>عشان العصب يشتغل محتاج يوصل لعتبة الإثارة (Firing level)، فأي حاجة تبعده عن  الرقم ده أو تمنع دخول الصوديوم هتقلل استثارته. أولاً الأدوية زي الـ <em class="exp-em">Local anesthetics</em> بتقفل بوابات الصوديوم فبتمنع الـ  Depolarization. ثانياً تغيرات الأيونات: لو الكالسيوم زاد (<div class="exp-q">Hypercalcemia</div>) بيهدي العصب عشان  بيقلل نفاذية الصوديوم، ولو البوتاسيوم قل (<div class="exp-q">Hypokalemia</div>) بيعمل خروج زيادة  للبوتاسيوم ويبعد العصب عن عتبة الإثارة زي في حالات الـ ||Familial periodic  paralysis||. ثالثاً العوامل الفيزيائية زي التبريد الشديد اللي بيعمل نقص أكسجين وحموضة، والضغط العميق (Deep pressure) اللي بيعصر الأعصاب. وأخيراً المؤثرات الكهربائية زي الـ <strong>Anelectrotonus</strong> اللي بيضيف شحنات موجبة برة العصب فيعمل Hyperpolarization ويصعّب تحفيزه.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q006" data-type="written" data-idx="6">
+<canvas class="qcard-canvas" data-qid="physio_practice_q006"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q006">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q006" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q6</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q006" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q006" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Compare between isotonic and isometric muscle contraction regarding: shortening, tension change, work performed, energy cost, and give one example of each.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q006">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q006">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Isotonic Contraction:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Shortening: muscle shortens (significant sliding of myofibrils)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Tension change: remains constant</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Work performed: external mechanical work is performed</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Energy cost: high</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Example: biceps contraction lifting and carrying a weight against gravity<br><strong>Isometric Contraction:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Shortening: no change in length (contracts without shortening)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Tension change: significant increase in tension</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Work performed: zero (no external work is done)</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Energy cost: very low</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Example: biceps contraction attempting to lift an immovable heavy weight</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q006">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q006">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">الانقباض متساوي التوتر مقابل متساوي الطول</h4><p>عشان نفرق بينهم ببساطة، الـ <em class="exp-em">Isotonic contraction</em> معناه إن العضلة بتقصر في  الطول عشان تحرك وزن، وبالتالي بتعمل <div class="exp-q">External work</div> (شغل ميكانيكي) وبتستهلك  طاقة كبيرة، زي ما ترفع وزن خفيف بإيدك. في الحالة دي الـ (Tension) بيفضل ثابت. أما الـ <em class="exp-em">Isometric contraction</em> فمعناه إن العضلة بتنقبض وتزيد قوتها جداً بس  طولها <strong>ثابت</strong> مابيتغيرش، وبالتالي <div class="exp-q">Work is zero</div> (مفيش أي حركة أو شغل  ميكانيكي اتعمل) واستهلاكها للطاقة بيكون قليل جداً، زي ما تحاول ترفع وزن تقيل جداً مستحيل يتحرك. في الحالة دي بيحصل زيادة كبيرة في الـ (Tension) بس من غير أي قصر  في العضلة، وده مهم جداً للحفاظ على الـ <mark class="exp-term">Body posture</mark> (وضعية الجسم) أثناء  الوقوف.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q007" data-type="written" data-idx="7">
+<canvas class="qcard-canvas" data-qid="physio_practice_q007"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q007">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q007" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q7</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q007" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q007" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Explain why hypocalcaemia increases the excitability of nerve fibers.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q007">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q007">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Mechanism of Increased Excitability in Hypocalcemia:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Normal ECF Ca²⁺ binds exterior of voltage-gated Na⁺ channels → stabilizes <br>neuronal membrane</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Hypocalcemia (low ECF Ca²⁺) → loss of membrane stabilizing effect</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Membrane permeability to Na⁺ increases</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Threshold potential becomes more negative → shifts closer to resting <br>membrane potential</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Voltage-gated Na⁺ channels open easier at lower voltages → partial <br>depolarization</span></div><div class="w-part"><span class="w-label">6)</span><span class="w-text">Neuronal excitability significantly increases → triggers spontaneous action <br>potentials (tetany)</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q007">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q007">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">تأثير نقص الكالسيوم على استثارة العصب</h4><p>في الطبيعي، أيونات الكالسيوم الموجودة برة الخلية بتمسك في بوابات الصوديوم  (Voltage-gated Na⁺ channels) من برة وبتعمل <div class="exp-q">Membrane stabilization</div> (استقرار  وتهدئة لغشاء العصب). لما بيحصل نقص في الكالسيوم في الدم (<em class="exp-em">Hypocalcemia</em>)، التأثير المُهدئ ده بيروح تماماً.  النتيجة إن نفاذية الغشاء لأيونات الصوديوم بتزيد، وعتبة الإثارة (Threshold  potential) بتقرب أكتر للـ Resting membrane potential.  بسبب التغير ده، بوابات الصوديوم بتفتح بسهولة جداً عند جهود كهربائية أقل، وده  بيخلي العصب <strong>Hyper-excitable</strong> (مُستثار جداً)، وبيبدأ يطلّع إشارات عصبية تلقائية (Spontaneous action potentials) بدون أي محفز خارجي، ويدخل المريض في حالة التشنج العضلي المعروفة بـ <mark class="exp-term">Clinical tetany</mark>.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q008" data-type="written" data-idx="8">
+<canvas class="qcard-canvas" data-qid="physio_practice_q008"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q008">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q008" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q8</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q008" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q008" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Describe the mechanism of propagation of nerve impulse in myelinated and unmyelinated fibers.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q008">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q008">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Unmyelinated Fibers (Continuous Conduction):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Adequate stimulus applied → local reversal of polarity (outer surface <br>becomes negative)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Active negative area acts as cathode for adjacent positive resting segments</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Positive charges drawn from adjacent resting areas into active area → <br>creates current sink</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Local currents depolarize adjacent membrane to firing level</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">New action potential generated sequentially → continuous wave propagation <br>(point-to-point)<br><strong>Myelinated Fibers (Saltatory Conduction):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Myelin sheath acts as electrical insulator → prevents ion exchange along <br>internodes</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Voltage-gated ion channels restricted to 1 specific structure: Nodes of <br>Ranvier</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Action potential generated at one node → acts as stimulus for adjacent node</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Positive charges jump through axoplasm + ECF from resting node to active <br>node</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Propagation occurs via leaping mechanism (saltatory conduction)</span></div><div class="w-part"><span class="w-label">6)</span><span class="w-text">Advantage 1: increases conduction velocity 50-fold</span></div><div class="w-part"><span class="w-label">7)</span><span class="w-text">Advantage 2: conserves axonal energy (Na⁺/K⁺ pumps restricted to nodes)</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q008">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q008">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">طرق انتقال السيال العصبي</h4><p>علشان الإشارة الكهربائية تمشي في العصب، الطريقة بتختلف حسب نوعه. في الأعصاب اللي مش متغطية بمايلين (<em class="exp-em">Unmyelinated fibers</em>)، الإشارة بتمشي حتة  حتة (Continuous conduction). أول ما يحصل تحفيز، بيحصل انعكاس للشحنات، والمنطقة  السالبة بتسحب الشحنات الموجبة من المنطقة اللي جنبها، وتفضل الإشارة تمشي زي  الموجة خطوة بخطوة، بس ده طبعاً بيكون بطيء جداً وبيستهلك طاقة كتير. أما في الأعصاب المتغطية بمايلين (<em class="exp-em">Myelinated fibers</em>)، المايلين بيشتغل كعازل  كهربائي قوي، فبيخلي الإشارة &quot;تنط&quot; من عقدة للتانية (Nodes of Ranvier). الطريقة  دي اسمها <div class="exp-q">Saltatory conduction</div>، ودي عبقرية لأنها بتسرع نقل الإشارة 50 ضعف!  وكمان بتوفر طاقة الخلية لأن مضخات الصوديوم والبوتاسيوم مش هتحتاج تشتغل غير عند  العقد بس. لو حصل تدمير للمايلين ده زي في مرض الـ <mark class="exp-term">Multiple Sclerosis</mark>،  الإشارة العصبية بتبطأ جداً أو تقف خالص.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q009" data-type="written" data-idx="9">
+<canvas class="qcard-canvas" data-qid="physio_practice_q009"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q009">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q009" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q9</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q009" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q009" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Explain why evaporation is an important mechanism of heat loss at high environmental temperatures.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q009">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q009">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Mechanism of Heat Transfer at Normal Temperatures:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Environmental temperature &lt; skin temperature</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Body loses heat via radiation + conduction + convection<br><strong>Mechanism of Heat Transfer at High Temperatures (&gt;34°C):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Environmental temperature &gt; skin temperature</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Body gains heat from environment via radiation + conduction + convection</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Evaporation remains the absolute only mechanism available for heat loss</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Cooling efficiency: evaporation of 1 gram of water → 0.58 °C (kcal) of heat <br>lost<br><strong>Factors Enhancing Evaporative Heat Loss:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Increased sweat secretion (sympathetic cholinergic stimulation)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Decreased environmental humidity (dry air)</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Presence of convection air currents (wind)</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q009">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q009">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">أهمية التبخر في درجات الحرارة العالية</h4><p>في الجو الطبيعي، جسمنا بيفقد حرارة بالطرق العادية زي الإشعاع والتوصيل عشان  حرارة جلدنا أعلى من الجو. لكن لما حرارة الجو تعلى جداً وتعدي الـ 34 درجة مئوية، الطرق دي بتتعكس، والجسم بيبدأ يكتسب حرارة من البيئة المحيطة بيه بدلاً من  فقدانها! في اللحظة دي، الـ <em class="exp-em">Evaporation</em> (التبخر عن طريق العرق) بيبقى هو الميكانيزم  الفسيولوجي الوحيد اللي فاضل للجسم عشان يفقد حرارة ويبرد. كل جرام مية بيتبخر  بياخد معاه 0.58 درجة حرارة.  عشان التبخر يشتغل بكفاءة عالية ويحمينا من خطر الـ <mark class="exp-term">Heat stroke</mark> (ضربة الشمس)، لازم يكون فيه عرق كفاية (تحت تحكم <div class="exp-q">Sympathetic cholinergic fibers</div>)، والأهم  إن رطوبة الجو تكون قليلة وفي تيارات هوا تجدد الهواء الملامس للجلد عشان العرق  يقدر يتبخر وميفضلش متراكم.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q010" data-type="written" data-idx="10">
+<canvas class="qcard-canvas" data-qid="physio_practice_q010"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q010">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q010" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q10</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q010" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q010" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">List the different mechanisms of non-shivering thermogenesis.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q010">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q010">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Sympathetic Stimulation (Non-Shivering Thermogenesis):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Cold stress → activates sympathetic nervous system</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Epinephrine + norepinephrine released → target brown adipose tissue</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Cellular oxidation uncoupled → energy released as heat (instead of ATP)</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Efficacy in infants: increases heat production up to 100%</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Efficacy in adults: increases heat production by 10-15%<br><strong>Chemical Thermogenesis (Thyroid Hormone):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Prolonged cold exposure → hypothalamus secretes TRH</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">TRH stimulates anterior pituitary → secretes TSH</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">TSH stimulates thyroid gland → increases thyroid hormone output</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Thyroid hormones → increase rate of cellular metabolism globally</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Response time: requires several weeks to develop fully</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q010">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q010">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">التوليد الحراري بدون ارتعاش</h4><p>لما الجسم بيتعرض لبرد، مش بس بيعتمد على الرعشة (Shivering) عشان يتدفى، في طرق  تانية كيميائية وهرمونية لتوليد الحرارة. أول طريقة هي الـ <em class="exp-em">Non-shivering thermogenesis</em> ودي بتعتمد على الـ  <div class="exp-q">Sympathetic nervous system</div>. لما بيشتغل، بيفرز Epinephrine و Norepinephrine  اللي بيروحوا لنسيج دهني اسمه <strong>Brown adipose tissue</strong>، وهناك بيعملوا عملية  اسمها Uncoupling للـ oxidation، يعني بيخلوا حرق الأكل يطلع حرارة بس بدل ما يطلع طاقة (ATP). الطريقة دي قوية جداً في الأطفال الرضع (بتزود الحرارة 100%) لكن في  الكبار تأثيرها أقل (10-15%). الطريقة التانية هي الـ <em class="exp-em">Chemical thermogenesis</em> عن طريق هرمونات الغدة  الدرقية. البرد المستمر بيحفز إفراز هرمونات الغدة (Thyroid hormones) اللي بتزود  معدل الحرق (Metabolism) في كل خلايا الجسم، بس الميكانيزم ده بياخد أسابيع عشان  يشتغل بكفاءة ويحمي من الـ <mark class="exp-term">Hypothermia</mark>.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q011" data-type="written" data-idx="11">
+<canvas class="qcard-canvas" data-qid="physio_practice_q011"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q011">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q011" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q11</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q011" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q011" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Describe pH changes during muscle contraction.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q011">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q011">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Initial Acidic Phase:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">pH decreases (acidic) → release of inorganic phosphate (Pi) from ATP <br>breakdown<br><strong>Alkaline Phase:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">pH increases (alkaline) → accumulation of free creatine during ATP <br>resynthesis from creatine phosphate (CP)<br><strong>Late Acidic Phase:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">pH decreases (acidic) → accumulation of pyruvic acid + lactic acid from <br>muscle glucose breakdown (glycolysis)</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q011">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q011">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">تغيرات الـ pH أثناء انقباض العضلة</h4><p>ببساطة، العضلة وهي بتنقبض الـ pH بتاعها بيتغير في 3 مراحل ورا بعض حسب مصدر  الطاقة اللي بتستخدمه: في الأول خالص بيحصل <em class="exp-em">Initial acidity</em> (حموضة) وده بسبب تكسير الـ ATP اللي  بيطلع منه <div class="exp-q">Inorganic phosphate</div>. بعدها بشوية، العضلة بتعوض الـ ATP من الـ Creatine phosphate، ولما ده بيتكسر  بيسيب وراه مادة الـ Creatine ودي مادة قلوية، فبيحصل مرحلة من الـ <em class="exp-em">Alkalinity</em> (قلوية مؤقتة). أخيراً، لما العضلة تضطر تعتمد على حرق الجلوكوز (Glycolysis)، بينتج عن الحرق ده  <div class="exp-q">Pyruvic and Lactic acids</div> اللي بيتراكموا في العضلة ويعملوا <em class="exp-em">Late acidity</em>  (حموضة شديدة في الآخر) ودي اللي بتساهم في الإحساس بالـ <mark class="exp-term">Muscle fatigue</mark> أو  الإرهاق العضلي.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q012" data-type="written" data-idx="12">
+<canvas class="qcard-canvas" data-qid="physio_practice_q012"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q012">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q012" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q12</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q012" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q012" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Describe the sliding filament theory of muscle contraction.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q012">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q012">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Mechanism of Sliding:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Ca²⁺ binds troponin C → exposes active binding sites on actin filaments</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Myosin heads attach to actin → form cross-bridges</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Myosin heads bend (power stroke) → pull actin filaments inward toward center<br>of sarcomere</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">ATP hydrolysis provides energy → myosin detaches + cycle repeats<br><strong>Structural Changes in Sarcomere:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Thin (actin) filaments: slide inward over thick filaments (actual length <br>remains constant)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Thick (myosin) filaments: remain stationary (actual length remains constant)</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Z-lines: move closer together → entire sarcomere shortens</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">I-band (actin only): decreases in width / narrows</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">H-zone (myosin only): decreases in width / disappears</span></div><div class="w-part"><span class="w-label">6)</span><span class="w-text">A-band (entire length of myosin): remains perfectly constant</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q012">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q012">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">نظرية الخيوط المنزلقة (Sliding Filament Theory)</h4><p>عشان تفهم إزاي العضلة بتنقبض، تخيل إن الخيوط الرفيعة (<em class="exp-em">Actin</em>) بتنزلق وتتزحلق فوق الخيوط السميكة (<em class="exp-em">Myosin</em>) ناحية خط المنتصف (M-line). رؤوس المايوزين بتمسك في الأكتين وتعمل <div class="exp-q">Cross-bridges</div> وتشده لجوه باستخدام طاقة الـ ATP. النتيجة اللي بتظهر على الـ Sarcomere: أولاً: الـ Z-lines بتقرب من بعض فالقطعة العضلية كلها بتقصر. ثانياً: الـ <em class="exp-em">I-band</em> (اللي فيها أكتين بس) والـ <em class="exp-em">H-zone</em> (اللي فيها مايوزين  بس في النص) عرضهم بيقل وممكن يختفوا تماماً مع الانقباض الشديد. ثالثاً والأهم في امتحانات الـ MCQs: الـ <strong>A-band</strong> بيفضل ثابت مابيتغيرش لأن طول المايوزين نفسه ثابت. كمان الخيوط نفسها (الأكتين والمايوزين) طولها الحقيقي مش  بيقصر، مجرد بس بيتداخلوا أكتر وتزيد مساحة الـ Overlap بينهم، وأي خلل في  الميكانيزم ده ممكن يساهم في الإحساس بالـ <mark class="exp-term">Muscle fatigue</mark>.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q013" data-type="written" data-idx="13">
+<canvas class="qcard-canvas" data-qid="physio_practice_q013"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q013">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q013" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q13</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q013" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q013" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Enumerate the steps of excitation-contraction coupling in skeletal muscle.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q013">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q013">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Excitation Phase (Electrical):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Action potential generated at motor end plate → spreads across sarcolemma</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Action potential propagates deep into muscle fiber via T-tubules</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">T-tubule depolarization activates DHP receptors (voltage sensors)</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">DHP receptors mechanically open ryanodine receptors (Ca²⁺ release channels) <br>on adjacent Sarcoplasmic Reticulum (SR)<br><strong>Coupling Phase (Chemical):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Terminal cisternae of SR release massive amounts of Ca²⁺ into sarcoplasm</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Ca²⁺ binds to troponin C on thin (actin) filaments</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Troponin complex changes conformation → weakens troponin I-actin bond</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Tropomyosin shifts laterally → exposes active myosin-binding sites on actin<br><strong>Contraction Phase (Mechanical):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Myosin heads attach to exposed actin sites → form cross-bridges</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">ATP hydrolysis provides energy → myosin heads bend (power stroke)</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Actin filaments slide inward toward center of sarcomere → muscle shortens</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q013">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q013">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">الربط بين الإثارة والانقباض (E-C Coupling)</h4><p>العملية دي بتمثل الرابط الحاسم بين الإشارة الكهربائية (الإثارة) والانقباض  الميكانيكي. بمجرد ما يتولد الـ <em class="exp-em">Action potential</em>، بينتشر للداخل عن طريق الـ  <div class="exp-q">T-tubules</div>. التغير الكهربي ده بيفتح بوابات الكالسيوم في الـ **Sarcoplasmic  reticulum**، فيخرج الكالسيوم للسيتوبلازم (Sarcoplasm). الكالسيوم هنا هو مفتاح التشغيل؛ بيمسك في بروتين الـ <em class="exp-em">Troponin C</em>، وده بيخلي  بروتين الـ <strong>Tropomyosin</strong> يتحرك من مكانه ويكشف الأماكن النشطة (Active sites)  على خيوط الأكتين. أول ما الأماكن دي تنكشف، رؤوس المايوزين بتمسك فيها وتعمل  <div class="exp-q">Cross-bridges</div> وتشد خيوط الأكتين للداخل لاستهلاك طاقة الـ ATP فتنقبض العضلة. استمرار تراكم الكالسيوم بدون رجوعه للـ SR بيؤدي لانقباض متواصل زي في حالة الـ  <mark class="exp-term">Tetanic contraction</mark>.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q014" data-type="written" data-idx="14">
+<canvas class="qcard-canvas" data-qid="physio_practice_q014"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q014">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q014" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q14</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q014" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q014" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Describe the structure and function of the neuromuscular junction.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q014">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q014">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Structural Components:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Motor nerve axon: loses myelin sheath + divides into several branches</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Sole feet (presynaptic terminals): contain neurotransmitters and <br>mitochondria</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Synaptic vesicles: store acetylcholine neurotransmitter</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Mitochondria: provide ATP for synthesis</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Voltage-gated Ca²⁺ channels: trigger vesicle exocytosis</span></div><div class="w-part"><span class="w-label">6)</span><span class="w-text">Synaptic cleft: separates nerve and muscle</span></div><div class="w-part"><span class="w-label">7)</span><span class="w-text">Acetylcholinesterase: destroys acetylcholine neurotransmitter</span></div><div class="w-part"><span class="w-label">8)</span><span class="w-text">Synaptic gutter (motor end plate): invaginated + highly folded sarcolemma</span></div><div class="w-part"><span class="w-label">9)</span><span class="w-text">Nicotinic receptors: bind ACh neurotransmitter<br><strong>Functional Steps (Neuromuscular Transmission):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Action potential reaches presynaptic axon terminal</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Voltage-gated Ca²⁺ channels open → Ca²⁺ influx into terminal</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Ca²⁺ triggers vesicle fusion via SNARE proteins (synaptobrevin + syntaxin)</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Acetylcholine (ACh) released into synaptic cleft via exocytosis</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">ACh diffuses across cleft → binds nicotinic receptors on motor end plate</span></div><div class="w-part"><span class="w-label">6)</span><span class="w-text">Ligand-gated Na⁺ channels open → massive Na⁺ influx into muscle fiber</span></div><div class="w-part"><span class="w-label">7)</span><span class="w-text">Resting membrane potential altered → end-plate potential (EPP) develops</span></div><div class="w-part"><span class="w-label">8)</span><span class="w-text">EPP reaches threshold → generates propagated skeletal muscle action <br>potential</span></div><div class="w-part"><span class="w-label">9)</span><span class="w-text">Acetylcholinesterase destroys ACh within 1 ms → prevents repeated excitation</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q014">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q014">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">تركيب ووظيفة الوصلة العصبية العضلية (Motor End Plate)</h4><p>لتسهيل تخيلها، العصب الحركي قبل ما يمسك في العضلة بيفقد المايلين وينتهي  بانتفاخات اسمها (Sole feet) مليانة <div class="exp-q">Synaptic vesicles</div> (حويصلات تخزين الأستيل كولين) وميتوكوندريا لتوفير الطاقة. العضلة تحت العصب بتعمل تجويف متعرج (Synaptic gutter) عشان تزود مساحة السطح لاستقبال الإشارة. لما الـ <em class="exp-em">Action potential</em> يوصل لنهاية العصب، بوابات الكالسيوم بتفتح،  والكالسيوم بيدخل يفرقع الحويصلات. الأستيل كولين بيطلع في الفراغ ويمسك في  <strong>Nicotinic receptors</strong> الموجودة على العضلة، وده بيفتح بوابات الصوديوم ويعمل  <div class="exp-q">End-plate potential</div> اللي بيشغل العضلة وينتج الانقباض. أهم خطوة إن الأستيل كولين لازم يتكسر فوراً بإنزيم <strong>Acetylcholinesterase</strong> في  خلال 1 ملي ثانية عشان العضلة ترتخي وميحصلش انقباض مستمر. أي هجوم مناعي على  المستقبلات دي بيدمرها وبيعمل مرض الـ <mark class="exp-term">Myasthenia gravis</mark> (الوهن العضلي  الوبيل).</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q015" data-type="written" data-idx="15">
+<canvas class="qcard-canvas" data-qid="physio_practice_q015"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q015">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q015" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q15</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q015" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q015" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Differentiate between a muscle twitch and tetanic contraction.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q015">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q015">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Muscle Twitch:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Stimulus requirement: single isolated stimulus (single action potential)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Stimulation frequency: low frequency → allows full relaxation phase</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Mechanical response: brief jerky contraction followed by complete relaxation</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Intracellular Ca²⁺: transient release → completely pumped back into SR</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Force generated: weak tension (no summation)<br><strong>Tetanic Contraction (Tetanus):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Stimulus requirement: rapid repeated stimuli (multiple action potentials)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Stimulation frequency: very high frequency → prevents relaxation phase <br>completely</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Mechanical response: smooth sustained forceful contraction (fusion of <br>twitches)</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Intracellular Ca²⁺: cumulative increase → sustained high sarcoplasmic Ca²⁺ <br>concentration</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Force generated: maximal tension (wave summation)</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q015">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q015">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">الفرق بين الانقباض المفرد والكزاز العضلي</h4><p>عشان نفرق بينهم بسهولة، الـ <em class="exp-em">Muscle twitch</em> ده عبارة عن انقباضة واحدة سريعة  بتحصل بسبب محفز واحد (Single stimulus)، وبتاخد وقتها الكامل في الـ Relaxation  لأن الكالسيوم بيرجع كله يستخبى جوه الـ SR. لكن لو العضلة اتعرضت لمحفزات ورا بعض بسرعة جداً، مش هتلحق تريّح بين الانقباضات، وده بيعمل <div class="exp-q">Tetanic contraction</div> (انقباض مستمر وقوي).  السر كله في الكالسيوم! في حالة الـ Tetanus، الـ <strong>Sarcoplasmic reticulum</strong>  مابيلحقش يضخ الكالسيوم لجوه تاني، فبيحصل تراكم مستمر للكالسيوم في الـ  Sarcoplasm. التراكم ده بيخلي أماكن الارتباط على الأكتين مكشوفة طول الوقت، ورؤوس المايوزين تفضل ماسكة وتعمل انقباض قوي جداً بدون أي ارتخاء، وده بنسميه  <mark class="exp-term">Tetanus</mark>.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q016" data-type="written" data-idx="16">
+<canvas class="qcard-canvas" data-qid="physio_practice_q016"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q016">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q016" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q16</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q016" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q016" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Enumerate the causes of muscle fatigue.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q016">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q016">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Neuromuscular Junction Fatigue:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Synaptic fatigue → depletion of acetylcholine (ACh) vesicles<br><strong>Muscle Fatigue (Electrical):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Accumulation of K⁺ in T-tubules → alters resting membrane potential</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Depolarization block → inability of action potential to spread over muscle <br>fiber<br><strong>Muscle Fatigue (Metabolic):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Depletion of energy stores → glycogen + ATP</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Accumulation of metabolic end products → lactic acid + H⁺<br><strong>Motor Nerve (Context):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Highly resistant to fatigue → practically infatigable under normal <br>conditions</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q016">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q016">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">أسباب الإرهاق العضلي (Muscle Fatigue)</h4><p>الإرهاق ممكن يحصل على عدة مستويات:  أولاً: في الـ <em class="exp-em">Neuromuscular Junction</em> بيحصل حاجة اسمها (Synaptic fatigue) ودي بتحصل بسبب نفاذ حويصلات الـ <div class="exp-q">Acetylcholine</div> من نهاية العصب بعد التحفيز السريع والمتكرر. ثانياً: جوه العضلة نفسها كهربائياً (<em class="exp-em">Electrical fatigue</em>) بسبب تراكم أيونات  البوتاسيوم (K⁺) جوه الـ T-tubules الضيقة، وده بيغير الـ Resting membrane  potential وبيعمل بلوك بيمنع انتشار الـ Action potential جوه الليفة العضلية. ثالثاً: جوه العضلة نفسها كيميائياً (<em class="exp-em">Metabolic fatigue</em>) وده بيحصل بسبب استهلاك وتناقص مخزون الطاقة الأساسي زي الـ <div class="exp-q">Glycogen and ATP</div>، وتراكم نواتج الحرق زي  الـ <mark class="exp-term">Lactic acid</mark> اللي بيغير الـ pH ويقلل كفاءة الإنزيمات. وأخيراً تريكة مهمة في الـ MCQs: العصب الحركي نفسه (Motor nerve) مابيتعبش تقريباً (Practically infatigable) واستحالة يكون هو سبب الإرهاق.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q017" data-type="written" data-idx="17">
+<canvas class="qcard-canvas" data-qid="physio_practice_q017"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q017">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q017" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q17</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q017" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q017" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Explain the role of calcium ions in skeletal muscle contraction.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q017">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q017">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Storage &amp; Release:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Storage site: sequestered inside Sarcoplasmic Reticulum (SR) terminal <br>cisternae at rest</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Release trigger: action potential propagates down T-tubules → activates DHP <br>receptors</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Channel opening: DHP receptors mechanically open ryanodine receptors (Ca²⁺ <br>release channels) on SR</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Diffusion: massive Ca²⁺ efflux from SR into sarcoplasm<br><strong>Contraction Initiation:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Binding: Ca²⁺ binds specifically to troponin C on thin (actin) filaments</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Conformational change: alters troponin complex → weakens troponin I–actin <br>bond</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Uncovering: tropomyosin shifts laterally → exposes active myosin-binding <br>sites on actin</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Cross-bridge formation: myosin heads attach to exposed actin sites → <br>contraction begins<br><strong>Relaxation (Termination):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Re-uptake: active transport by Ca²⁺-Mg ATPase pump back into SR</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Dissociation: decreased sarcoplasmic Ca²⁺ → Ca²⁺ detaches from troponin C</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Re-covering: tropomyosin returns to resting position → physically blocks <br>actin active sites</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q017">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q017">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">دور الكالسيوم في انقباض العضلات</h4><p>ببساطة، الكالسيوم هو &quot;مفتاح التشغيل&quot; للعضلة. في وقت الراحة بيكون متخزن جوه الـ  <strong>Sarcoplasmic Reticulum</strong>.  أول ما الـ <em class="exp-em">Action potential</em> يوصل عن طريق الـ T-tubules، بوابات الكالسيوم  بتفتح وبيخرج بكميات كبيرة للسيتوبلازم. الكالسيوم بيروح يمسك في بروتين محدد اسمه <div class="exp-q">Troponin C</div>، ولما ده بيحصل بيخلي بروتين الـ <strong>Tropomyosin</strong> يتحرك من مكانه  ويكشف الأماكن النشطة اللي على خيوط الأكتين، فتبدأ رؤوس المايوزين تمسك فيها  وتعمل الانقباض. عشان العضلة ترتخي، لازم الكالسيوم يتشفط تاني جوه المخزن باستهلاك طاقة (ATP). لو الكالسيوم فضل متراكم برة وما رجعش، العضلة هتفضل منقبضة ومش هترتخي، وده اللي  بيعمل التشنج المستمر أو الـ <mark class="exp-term">Tetanic contraction</mark>، وبرضه ده سبب الـ ||Rigor  mortis|| (تيبس العضلات) بعد الوفاة بسبب غياب الـ ATP.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q018" data-type="written" data-idx="18">
+<canvas class="qcard-canvas" data-qid="physio_practice_q018"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q018">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q018" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q18</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q018" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q018" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Describe the all-or-none law and explain how it applies differently to a single muscle fiber versus the whole skeletal muscle.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q018">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q018">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>All-or-None Law:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Definition: threshold (minimal) stimulus produces maximum possible response</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Supra-threshold stimuli: produce exact same maximal response (provided other<br>factors remain constant)<br><strong>Single Skeletal Muscle Fiber:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Law adherence: strictly obeys all-or-none law</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Response magnitude: constant amplitude independent of supra-threshold <br>stimulus strength<br><strong>Whole Skeletal Muscle:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Law adherence: does not obey all-or-none law (exhibits graded response)</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Structural basis: consists of multiple motor units</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Threshold variance: different motor units possess varying excitation <br>thresholds</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Mechanism: increasing stimulus strength → recruits progressively more motor <br>units</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Response magnitude: contraction strength increases progressively up to <br>maximal stimulus</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q018">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q018">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">قانون الكل أو اللا شيء</h4><p>هذا القانون ينص على أن المحفز إذا وصل لعتبة الإثارة (Threshold) فإنه ينتج أقصى  استجابة، وأي زيادة في قوة المحفز لن تزيد من قوة الاستجابة طالما بقيت العوامل  الأخرى ثابتة. في حالة <strong>الليفة العضلية الواحدة (Single muscle fiber)</strong> أو الوحدة الحركية  الواحدة، القانون يُطبق بالكامل، فالاستجابة ثابتة ولا تتغير بزيادة المحفز. أما في حالة <strong>العضلة الكاملة (Whole skeletal muscle)</strong>، فالقانون <em class="exp-em">لا يطبق</em>.  العضلة الكاملة تعطي استجابة متدرجة (Graded response) لأنها تتكون من وحدات حركية متعددة ذات عتبات إثارة مختلفة. كلما زادت قوة المحفز، يحدث ==Motor unit  recruitment== (تجنيد لوحدات حركية أكثر)، فتزيد قوة الانقباض تدريجياً حتى تعمل  جميع الوحدات ونصل لأقصى انقباض عند الـ Maximal stimulus. هذا التدرج ضروري  للتحكم الدقيق في قوة الحركات الإرادية.</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q019" data-type="written" data-idx="19">
+<canvas class="qcard-canvas" data-qid="physio_practice_q019"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q019">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q019" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q19</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q019" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q019" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Enumerate the metabolic changes that occur in skeletal muscle during strenuous exercise.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q019">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q019">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Immediate Energy Phase (Anaerobic):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">ATP breakdown: ATP → ADP + Pi + energy</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Creatine phosphate (CP) breakdown: CP → creatine + Pi + energy<br><strong>Rapid Regeneration Phase (Anaerobic):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">ATP resynthesis: ADP + CP → ATP + creatine<br><strong>Slow Regeneration Phase (Anaerobic Glycolysis):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Substrate degradation: muscle glycogen + glucose → pyruvic acid</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Oxygen deficit (squeezed blood vessels) → pyruvic acid reduced to lactic <br>acid</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Energy yield: generates small amount of energy (net 2 ATP)</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Metabolite accumulation: lactic acid builds up → causes metabolic muscle <br>fatigue</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q019">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q019">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">التغيرات الأيضية أثناء المجهود العضلي العنيف</h4><p>أثناء الانقباض العضلي العنيف، بتنضغط الأوعية الدموية فبيقل وصول الأكسجين  للعضلة، وبالتالي بتضطر تعتمد على الـ <em class="exp-em">Anaerobic metabolism</em> (الحرق اللاهوائي) عشان توفر طاقة سريعة. العملية دي بتتم في 3 خطوات بالترتيب: أولاً: استهلاك المخزون الجاهز السريع وتكسير الـ ==ATP and Creatine phosphate  (CP)==. ثانياً: إعادة تصنيع الـ ATP بسرعة جداً عن طريق تفاعل الـ ADP المتبقي مع الـ CP. ثالثاً: لما المخزون الجاهز يخلص، العضلة بتلجأ لتكسير الجلوكوز والجليكوجين لـ  Pyruvic acid، ولأن مفيش أكسجين كفاية، بيتحول لـ حمض اللاكتيك في عملية اسمها  (Anaerobic glycolysis). هذه العملية بتنتج طاقة قليلة (2 ATP)، والأهم إن تراكم حمض اللاكتيك بيغير الـ pH بتاع الخلية ويقلل كفاءة الإنزيمات، وده بيعتبر السبب الأساسي في حدوث الـ  <mark class="exp-term">Muscle fatigue</mark> (الإرهاق العضلي).</p></div>
+  </div>
+</div>
+<div class="qcard" data-id="physio_practice_q020" data-type="written" data-idx="20">
+<canvas class="qcard-canvas" data-qid="physio_practice_q020"></canvas>
+<div class="sticky-note" data-qid="physio_practice_q020">
+  <div class="sticky-note-header"><button class="note-close-btn" onclick="closeNote(this)">&#215;</button></div>
+  <canvas class="sticky-canvas" data-qid="physio_practice_q020" tabindex="0"></canvas>
+</div>
+  <div class="qcard-header">
+    <span class="q-num">Q20</span>
+    <span class="type-badge type-written">Written</span>
+    <button class="star-btn" data-id="physio_practice_q020" onclick="toggleStar(this)" title="Star this question">☆</button>
+    <button class="sticky-note-btn" data-qid="physio_practice_q020" onclick="toggleNote(this)" title="Sticky note">&#128221;</button>
+  </div>
+  <p class="q-text" dir="ltr">Enumerate the mechanisms by which the body loses heat.</p>
+  <button class="show-answer-btn" onclick="showWrittenAnswer(this)" data-id="physio_practice_q020">&#128270; Show Answer</button>
+  <div class="answer-block" data-id="physio_practice_q020">
+    <div class="written-answer"><div class="w-part w-intro"><span class="w-text"><strong>Heat Loss from Skin (Physical Mechanisms):</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Radiation (60%): emission of infrared heat rays to surroundings</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Evaporation (22%): vaporization of sweat + insensible perspiration</span></div><div class="w-part"><span class="w-label">3)</span><span class="w-text">Conduction to air (15%): direct heat transfer to adjacent air layer</span></div><div class="w-part"><span class="w-label">4)</span><span class="w-text">Conduction to solid objects (3%): direct heat transfer to contacting <br>surfaces</span></div><div class="w-part"><span class="w-label">5)</span><span class="w-text">Convection: removal of heated air layer by air currents<br><strong>Other Heat Loss Mechanisms:</strong></span></div><div class="w-part"><span class="w-label">1)</span><span class="w-text">Excreta (2%): heat elimination via warm urine + stools</span></div><div class="w-part"><span class="w-label">2)</span><span class="w-text">Panting: evaporative cooling from upper respiratory passages</span></div></div>
+    <div class="self-assess">
+      <button class="got-it-btn" onclick="selfAssess(this,true)" data-id="physio_practice_q020">&#10003; Got it</button>
+      <button class="missed-btn" onclick="selfAssess(this,false)" data-id="physio_practice_q020">&#10007; Missed</button>
+    </div>
+    <div class="explanation" dir="rtl"><h4 class="exp-h">طرق فقدان الحرارة من الجسم</h4><p>الجسم بيفقد الحرارة الزايدة بطرق فيزيائية وحيوية عشان يحافظ على الـ Set-point. النسبة الأكبر بتضيع عن طريق الـ <em class="exp-em">Radiation</em> (الإشعاع الحراري) بنسبة 60% في  شكل أشعة تحت حمراء. بييجي بعدها الـ <em class="exp-em">Evaporation</em> (التبخر) بنسبة 22% عن طريق  العرق، وده بيبقى الميكانيزم الأساسي والوحيد لو حرارة الجو أعلى من الجسم عشان  يمنع الـ <mark class="exp-term">Hyperthermia</mark>.  كمان بنفقد حرارة بالـ <div class="exp-q">Conduction</div> (التوصيل) المباشر للهوا (15%) أو للأشياء  الصلبة الملامسة للجسم (3%). الهوا الملامس للجلد لما بيسخن بيتحرك وييجي مكانه  هوا بارد، ودي عملية الـ <div class="exp-q">Convection</div> (الحمل الحراري).  أخيراً، في طرق إضافية زي فقدان 2% من الحرارة في البول والبراز، والـ <em class="exp-em">Panting</em> (اللهاث) اللي بيعمل تبريد بتبخير المية من الجهاز التنفسي.</p></div>
+  </div>
+</div>
+</section></main>
+
+<script>
+// ── State ────────────────────────────────────────────────────────────────────
+const FILE_ID = "physio_practice_questions_msk";
+const STORAGE_KEY = "exam_os_v1_" + FILE_ID;
+const SECTIONS = [{"slug": "msk_physio_practice_bank", "title": "MSK Physio Practice Bank", "question_ids": ["physio_practice_q001", "physio_practice_q002", "physio_practice_q003", "physio_practice_q004", "physio_practice_q005", "physio_practice_q006", "physio_practice_q007", "physio_practice_q008", "physio_practice_q009", "physio_practice_q010", "physio_practice_q011", "physio_practice_q012", "physio_practice_q013", "physio_practice_q014", "physio_practice_q015", "physio_practice_q016", "physio_practice_q017", "physio_practice_q018", "physio_practice_q019", "physio_practice_q020"]}];
+
+const DEFAULT_STATE = {
+  version: 1,
+  mode: "study",
+  theme: "dark",
+  showExplanations: true,
+  filter: "all",
+  answers: {},
+  starred: [],
+  fontSize: "m",
+  contentWidth: 880,
+  fontFamily: "amiri",
+  expColor: "default",
+};
+
+const FONT_MAP = {
+  amiri:   "'Amiri','Noto Naskh Arabic',Georgia,serif",
+  noto:    "'Noto Naskh Arabic','Segoe UI',Tahoma,serif",
+  cairo:   "'Cairo',sans-serif",
+  tajawal: "'Tajawal',sans-serif",
+  system:  "'Segoe UI',Tahoma,Arial,sans-serif",
+};
+const EXP_COLOR_MAP = {
+  default: "",               // use theme CSS default
+  warm:    "#d4a96a",
+  cyan:    "#7ec8e3",
+  gold:    "#e8c547",
+  mint:    "#6fcf97",
+};
+
+let state = DEFAULT_STATE;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.version === 1) {
+        state = Object.assign({}, DEFAULT_STATE, parsed);
+        return;
+      }
+    }
+  } catch(e) {}
+  state = Object.assign({}, DEFAULT_STATE);
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// ── Fixed header height → main padding ───────────────────────────────────
+function updateMainPadding() {
+  var h = document.getElementById("fixed-header").offsetHeight;
+  var offset = h + 10;
+  document.querySelector("main").style.paddingTop = offset + "px";
+  document.querySelectorAll(".exam-section").forEach(function(s) {
+    s.style.scrollMarginTop = offset + "px";
+  });
+}
+
+function toggleStats() {
+  document.getElementById("stats-panel").classList.toggle("open");
+  updateMainPadding();
+}
+
+function toggleSettings() {
+  document.getElementById("settings-panel").classList.toggle("open");
+  updateMainPadding();
+}
+
+// ── Settings ──────────────────────────────────────────────────────────────────
+function applySettings() {
+  // Font size
+  document.body.setAttribute("data-fs", state.fontSize);
+  document.querySelectorAll(".fs-btn").forEach(function(b) {
+    b.classList.toggle("active", b.dataset.fs === state.fontSize);
+  });
+  // Content width
+  document.body.style.setProperty("--content-width", state.contentWidth + "px");
+  var wr = document.getElementById("width-range");
+  var wd = document.getElementById("width-display");
+  if (wr) wr.value = state.contentWidth;
+  if (wd) wd.textContent = state.contentWidth + "px";
+  // Font family
+  document.body.style.setProperty("--arabic-font", FONT_MAP[state.fontFamily] || FONT_MAP.amiri);
+  var fsel = document.getElementById("font-family-sel");
+  if (fsel) fsel.value = state.fontFamily;
+  // Explanation color
+  var col = EXP_COLOR_MAP[state.expColor];
+  if (col) document.body.style.setProperty("--exp-color", col);
+  else      document.body.style.removeProperty("--exp-color");
+  document.querySelectorAll(".color-sw").forEach(function(b) {
+    b.classList.toggle("active", b.dataset.c === state.expColor);
+  });
+}
+
+function changeFontSize(fs) {
+  state.fontSize = fs;
+  applySettings();
+  saveState();
+}
+
+function changeWidth(input) {
+  state.contentWidth = parseInt(input.value);
+  document.body.style.setProperty("--content-width", state.contentWidth + "px");
+  var wd = document.getElementById("width-display");
+  if (wd) wd.textContent = state.contentWidth + "px";
+  saveState();
+  updateMainPadding();
+}
+
+function changeFont(sel) {
+  state.fontFamily = sel.value;
+  document.body.style.setProperty("--arabic-font", FONT_MAP[sel.value] || FONT_MAP.amiri);
+  saveState();
+}
+
+function changeExpColor(c) {
+  state.expColor = c;
+  var col = EXP_COLOR_MAP[c];
+  if (col) document.body.style.setProperty("--exp-color", col);
+  else      document.body.style.removeProperty("--exp-color");
+  document.querySelectorAll(".color-sw").forEach(function(b) {
+    b.classList.toggle("active", b.dataset.c === c);
+  });
+  saveState();
+}
+
+// ── Initialise on load ───────────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", function() {
+  loadState();
+  applyTheme(state.theme);
+  applyMode(state.mode);
+  restoreAnswers();
+  restoreStars();
+  updateAllProgress();
+  applyFilter(state.filter);
+  if (!state.showExplanations && state.mode === "study") hideExplanations();
+  document.getElementById("theme-select").value = state.theme;
+  applySettings();
+  updateMainPadding();
+  if (window.ResizeObserver) {
+    new ResizeObserver(updateMainPadding).observe(document.getElementById("fixed-header"));
+  } else {
+    window.addEventListener("resize", updateMainPadding);
+  }
+  initAnnotateSystem();
+});
+
+// ── Mode ─────────────────────────────────────────────────────────────────────
+function applyMode(mode) {
+  document.body.classList.remove("mode-study", "mode-test", "mode-marker", "mode-annotate",
+                                  "tool-pen", "tool-erase", "tool-pan");
+  document.body.classList.add("mode-" + mode);
+  if (mode === "annotate") { document.body.classList.add("tool-pen"); _hideSelPopup(); }
+
+  ["study","test","marker","annotate"].forEach(function(m) {
+    var btn = document.getElementById("mode-btn-" + m);
+    if (btn) btn.classList.toggle("active", m === mode);
+  });
+
+  if (mode === "study" && state.showExplanations) {
+    showExplanations();
+  } else if (mode === "test") {
+    // Leaving study mode: remove .visible from unanswered MCQ cards so the
+    // answer-block doesn't leak through into test mode
+    document.querySelectorAll(".qcard[data-type='mcq']:not([data-answered]) .answer-block")
+      .forEach(function(el) { el.classList.remove("visible"); });
+  }
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  applyMode(mode);
+  saveState();
+}
+
+// ── Explanations toggle (study mode only) ────────────────────────────────────
+function toggleExplanations() {
+  state.showExplanations = !state.showExplanations;
+  if (state.showExplanations) showExplanations(); else hideExplanations();
+  updateExpToggleLabel();
+  saveState();
+}
+
+function showExplanations() {
+  // Auto-reveal all answer blocks (MCQ + written) in Study mode
+  document.querySelectorAll(".qcard .answer-block").forEach(function(el) {
+    el.classList.add("visible");
+  });
+}
+
+function hideExplanations() {
+  document.querySelectorAll(".qcard[data-type=mcq] .answer-block").forEach(function(el) {
+    if (!el.closest(".qcard").dataset.answered) el.classList.remove("visible");
+  });
+}
+
+
+// ── MCQ interaction (test mode) ───────────────────────────────────────────────
+document.addEventListener("click", function(e) {
+  var opt = e.target.closest(".opt");
+  if (!opt) return;
+  var card = opt.closest(".qcard");
+  if (!card || card.dataset.type !== "mcq") return;
+  if (card.dataset.answered) return;
+  if (document.body.classList.contains("mode-study")) return;
+
+  var chosen  = opt.dataset.letter;
+  var correct = card.dataset.correct;
+  var isRight = chosen === correct;
+
+  // Mark options
+  card.querySelectorAll(".opt").forEach(function(o) {
+    o.style.pointerEvents = "none";
+    if (o.dataset.letter === correct) o.classList.add("opt-correct");
+    if (o.dataset.letter === chosen && !isRight) o.classList.add("opt-wrong");
+  });
+
+  card.dataset.answered = "1";
+  var qid = card.dataset.id;
+  state.answers[qid] = { chosen: chosen, correct: isRight, timestamp: Date.now() };
+  saveState();
+  updateAllProgress();
+  applyFilter(state.filter);
+
+  // Show answer reveal block (explanation stays hidden via CSS until Show Explanation clicked)
+  var ab = card.querySelector(".answer-block");
+  if (ab) ab.classList.add("visible");
+});
+
+// ── Show explanation (test mode, after answering) ─────────────────────────────
+function showExplanation(btn) {
+  var card = btn.closest(".qcard");
+  var isRevealed = !!card.querySelector(".explanation-ar.exp-revealed");
+  card.querySelectorAll(".explanation-ar, .exp-label").forEach(function(el) {
+    el.classList.toggle("exp-revealed", !isRevealed);
+  });
+  btn.innerHTML = isRevealed
+    ? "&#128161; Show Explanation"
+    : "&#128065;&#65039; Hide Explanation";
+}
+
+// ── Written question ──────────────────────────────────────────────────────────
+function showWrittenAnswer(btn) {
+  var card = btn.closest(".qcard");
+  var ab = card.querySelector(".answer-block");
+  if (ab) ab.classList.add("visible");
+  btn.style.display = "none";
+}
+
+function selfAssess(btn, isCorrect) {
+  var card = btn.closest(".qcard");
+  var qid  = card.dataset.id;
+  state.answers[qid] = { chosen: isCorrect ? "correct" : "wrong",
+                          correct: isCorrect, timestamp: Date.now() };
+  card.dataset.answered = "1";
+  card.querySelector(".self-assess").innerHTML =
+    isCorrect ? '<span style="color:var(--got-it)">✓ Marked correct</span>'
+              : '<span style="color:var(--missed)">✗ Marked wrong</span>';
+  saveState();
+  updateAllProgress();
+  applyFilter(state.filter);
+}
+
+// ── Matching question ─────────────────────────────────────────────────────────
+function checkMatching(btn) {
+  var card = btn.closest(".qcard");
+  var rows = card.querySelectorAll(".match-row");
+  var allCorrect = true;
+  rows.forEach(function(row) {
+    var sel = row.querySelector(".match-select");
+    var correct = row.dataset.correct;
+    row.classList.remove("match-correct","match-wrong");
+    if (sel.value === correct) {
+      row.classList.add("match-correct");
+    } else {
+      row.classList.add("match-wrong");
+      allCorrect = false;
+    }
+    sel.disabled = true;
+  });
+  btn.style.display = "none";
+  var qid = card.dataset.id;
+  state.answers[qid] = { chosen: "checked", correct: allCorrect, timestamp: Date.now() };
+  card.dataset.answered = "1";
+  var ab = card.querySelector(".answer-block");
+  if (ab) ab.classList.add("visible");
+  saveState();
+  updateAllProgress();
+  applyFilter(state.filter);
+}
+
+// ── Stars ─────────────────────────────────────────────────────────────────────
+function toggleStar(btn) {
+  var qid = btn.dataset.id;
+  var idx = state.starred.indexOf(qid);
+  if (idx === -1) {
+    state.starred.push(qid);
+    btn.textContent = "★";
+    btn.classList.add("starred");
+    btn.closest(".qcard").classList.add("starred-card");
+  } else {
+    state.starred.splice(idx, 1);
+    btn.textContent = "☆";
+    btn.classList.remove("starred");
+    btn.closest(".qcard").classList.remove("starred-card");
+  }
+  saveState();
+  updateFilterCounts();
+  if (state.filter === "starred") applyFilter("starred");
+}
+
+function restoreStars() {
+  state.starred.forEach(function(qid) {
+    var card = document.querySelector('.qcard[data-id="' + qid + '"]');
+    if (!card) return;
+    var btn = card.querySelector(".star-btn");
+    if (btn) { btn.textContent = "★"; btn.classList.add("starred"); }
+    card.classList.add("starred-card");
+  });
+}
+
+// ── Restore answers from localStorage ────────────────────────────────────────
+function restoreAnswers() {
+  Object.entries(state.answers).forEach(function([qid, ans]) {
+    var card = document.querySelector('.qcard[data-id="' + qid + '"]');
+    if (!card) return;
+    card.dataset.answered = "1";
+    var qtype = card.dataset.type;
+
+    if (qtype === "mcq") {
+      var correct = card.dataset.correct;
+      card.querySelectorAll(".opt").forEach(function(o) {
+        o.style.pointerEvents = "none";
+        if (o.dataset.letter === correct) o.classList.add("opt-correct");
+        if (o.dataset.letter === ans.chosen && ans.chosen !== correct)
+          o.classList.add("opt-wrong");
+      });
+      var ab = card.querySelector(".answer-block");
+      if (ab) ab.classList.add("visible");
+    } else if (qtype === "written") {
+      var ab = card.querySelector(".answer-block");
+      if (ab) ab.classList.add("visible");
+      var sa = card.querySelector(".show-answer-btn");
+      if (sa) sa.style.display = "none";
+      var assess = card.querySelector(".self-assess");
+      if (assess) assess.innerHTML = ans.correct
+        ? '<span style="color:var(--got-it)">✓ Marked correct</span>'
+        : '<span style="color:var(--missed)">✗ Marked wrong</span>';
+    } else if (qtype === "matching") {
+      var ab = card.querySelector(".answer-block");
+      if (ab) ab.classList.add("visible");
+    }
+  });
+}
+
+// ── Progress ──────────────────────────────────────────────────────────────────
+function getSectionStats(sectionQIds) {
+  var answered = sectionQIds.filter(function(id) { return state.answers[id]; });
+  var correct  = answered.filter(function(id) { return state.answers[id] && state.answers[id].correct; });
+  return { total: sectionQIds.length, answered: answered.length, correct: correct.length };
+}
+
+function updateAllProgress() {
+  var totalQ = 0, totalAns = 0, totalCor = 0;
+  SECTIONS.forEach(function(sec) {
+    var s = getSectionStats(sec.question_ids);
+    totalQ   += s.total;
+    totalAns += s.answered;
+    totalCor += s.correct;
+
+    // Update nav button progress
+    var btn = document.getElementById("navbtn-" + sec.slug);
+    if (btn) {
+      var prog = btn.querySelector(".sec-prog");
+      if (prog) prog.textContent = s.answered + "/" + s.total;
+    }
+
+    // Update section progress bar
+    var fill = document.getElementById("secfill-" + sec.slug);
+    if (fill) {
+      fill.style.width = (s.total > 0 ? (s.answered / s.total * 100) : 0) + "%";
+    }
+  });
+
+  // Overall stats
+  document.getElementById("stat-total").textContent   = totalQ;
+  document.getElementById("stat-ans").textContent     = totalAns;
+  document.getElementById("stat-correct").textContent = totalCor;
+  document.getElementById("stat-wrong").textContent   = totalAns - totalCor;
+  var pct = totalQ > 0 ? Math.round(totalAns / totalQ * 100) : 0;
+  document.getElementById("stat-pct").textContent     = pct + "%";
+
+  updateFilterCounts();
+}
+
+// ── Filters ───────────────────────────────────────────────────────────────────
+function updateFilterCounts() {
+  var all       = document.querySelectorAll(".qcard").length;
+  var answered  = Object.keys(state.answers).length;
+  var correct   = Object.values(state.answers).filter(function(a){return a.correct;}).length;
+  var wrong     = answered - correct;
+  var starred   = state.starred.length;
+  var unans     = all - answered;
+
+  document.getElementById("fc-all").textContent      = all;
+  document.getElementById("fc-unanswered").textContent = unans;
+  document.getElementById("fc-correct").textContent  = correct;
+  document.getElementById("fc-wrong").textContent    = wrong;
+  document.getElementById("fc-starred").textContent  = starred;
+}
+
+function applyFilter(filter) {
+  state.filter = filter;
+  document.querySelectorAll(".filter-btn").forEach(function(btn) {
+    btn.classList.toggle("active", btn.dataset.filter === filter);
+  });
+
+  document.querySelectorAll(".qcard").forEach(function(card) {
+    var qid = card.dataset.id;
+    var ans = state.answers[qid];
+    var show = false;
+    if (filter === "all")          show = true;
+    else if (filter === "unanswered") show = !ans;
+    else if (filter === "correct") show = !!(ans && ans.correct);
+    else if (filter === "wrong")   show = !!(ans && !ans.correct);
+    else if (filter === "starred") show = state.starred.includes(qid);
+    card.classList.toggle("filtered-out", !show);
+  });
+
+  saveState();
+  updateFilterCounts();
+}
+
+// ── Theme ─────────────────────────────────────────────────────────────────────
+function applyTheme(theme) {
+  document.body.classList.remove("theme-light","theme-sepia","theme-hc","theme-dark");
+  document.body.classList.add("theme-" + theme);
+}
+
+function changeTheme(sel) {
+  state.theme = sel.value;
+  applyTheme(state.theme);
+  saveState();
+}
+
+// ── Fullscreen ────────────────────────────────────────────────────────────────
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+document.addEventListener('fullscreenchange', () => {
+  const btn = document.getElementById('fs-btn');
+  if (!btn) return;
+  btn.innerHTML = document.fullscreenElement ? '&#x2716; Exit Full' : '&#x26F6; Fullscreen';
+});
+
+// ── Reset ─────────────────────────────────────────────────────────────────────
+function resetProgress() {
+  if (!confirm("Reset all progress for this file? (Answers, stars, and settings will be cleared.)")) return;
+  state = Object.assign({}, DEFAULT_STATE);
+  saveState();
+  location.reload();
+}
+
+// ── Print protection ──────────────────────────────────────────────────────────
+// Block Ctrl+P / Cmd+P keyboard shortcut
+document.addEventListener("keydown", function(e) {
+  if ((e.ctrlKey || e.metaKey) && (e.key === "p" || e.key === "P")) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, true);
+
+// beforeprint fires even from browser menu — hide body immediately
+window.addEventListener("beforeprint", function() {
+  document.documentElement.style.display = "none";
+});
+window.addEventListener("afterprint", function() {
+  document.documentElement.style.display = "";
+});
+
+// ── Annotate system ──────────────────────────────────────────────────────────
+const ANN_KEY = STORAGE_KEY + '_ann';
+var annTool = 'pen', annColor = '#e74c3c', annWidth = 3;
+var annIsDrawing = false, annCurrentStroke = null, annLastX = 0, annLastY = 0;
+var THROTTLE_SQ = 9, ERASE_R = 20, PALM_W = 50;
+var annPalmReject = true;          // palm rejection on by default
+var annSmooth = 0.8;               // stroke smoothing 0 (off) → 1 (full bezier)
+var annScrollY = null;             // reference y for pan-tool scroll
+var _scrollV = 0;                  // scroll velocity (px/frame) for inertia
+var _scrollRaf = null;             // RAF handle for inertia animation
+var ANN_CFG_KEY = ANN_KEY + '_cfg'; // persists rendering settings (smooth, palmReject)
+var annCanvases = {}, annStrokes = {}, annUndoStacks = {}, annRafQ = {};
+
+function _loadAnns() {
+  try { return JSON.parse(localStorage.getItem(ANN_KEY) || '{}'); } catch(e) { return {}; }
+}
+function _saveAnn(qid) {
+  var anns = _loadAnns(); anns[qid] = anns[qid] || {};
+  anns[qid].strokes = annStrokes[qid] || [];
+  localStorage.setItem(ANN_KEY, JSON.stringify(anns));
+}
+function _schedRdraw(qid) {
+  if (annRafQ[qid]) return; annRafQ[qid] = true;
+  requestAnimationFrame(function() { _rdraw(qid); annRafQ[qid] = false; });
+}
+function _drawStroke(ctx, stroke, canvas) {
+  var pts = stroke.points;
+  if (!pts || !pts.length) return;
+  ctx.beginPath(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = stroke.color; ctx.lineWidth = stroke.width;
+  var xp = function(i) { return pts[i].x * canvas.width; };
+  var yp = function(i) { return pts[i].y; }; // y is absolute pixels
+  ctx.moveTo(xp(0), yp(0));
+  if (pts.length < 3 || annSmooth < 0.01) {
+    // 0% smoothing → straight lines
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(xp(i), yp(i));
+  } else {
+    // Parameterized midpoint bezier: blend factor = annSmooth * 0.5
+    // At annSmooth=1 → end = exact midpoint (full smoothing)
+    // At annSmooth=0.x → end pulled closer to control point (less rounding)
+    var s = annSmooth * 0.5;
+    for (var i = 0; i < pts.length - 2; i++) {
+      var cpx = xp(i+1), cpy = yp(i+1);
+      var nx = xp(i+2), ny = yp(i+2);
+      ctx.quadraticCurveTo(cpx, cpy, cpx + s * (nx - cpx), cpy + s * (ny - cpy));
+    }
+    ctx.lineTo(xp(pts.length-1), yp(pts.length-1));
+  }
+  ctx.stroke();
+}
+function _rdraw(qid) {
+  var c = annCanvases[qid]; if (!c) return;
+  c.ctx.clearRect(0, 0, c.canvas.width, c.canvas.height);
+  (annStrokes[qid] || []).forEach(function(stroke) { _drawStroke(c.ctx, stroke, c.canvas); });
+}
+function _rdrawWithCurrent(qid) {
+  var c = annCanvases[qid]; if (!c) return;
+  c.ctx.clearRect(0, 0, c.canvas.width, c.canvas.height);
+  (annStrokes[qid] || []).forEach(function(stroke) { _drawStroke(c.ctx, stroke, c.canvas); });
+  if (annCurrentStroke && annCurrentStroke.points.length > 1)
+    _drawStroke(c.ctx, annCurrentStroke, c.canvas);
+}
+function _onQcardResize(qcard) {
+  var cv = qcard.querySelector('.qcard-canvas'); if (!cv) return;
+  var qid = cv.dataset.qid;
+  var c = annCanvases[qid]; if (!c) return;
+  var changed = false;
+  if (c.canvas.width !== qcard.offsetWidth) { c.canvas.width = qcard.offsetWidth; changed = true; }
+  var fh = qcard.scrollHeight;
+  if (fh > c.canvas.height) { c.canvas.height = fh; changed = true; } // only grow — never shrink
+  if (changed) _schedRdraw(qid);
+}
+function initAnnotateSystem() {
+  var anns = _loadAnns();
+  // Restore annotation rendering settings
+  var cfg = _loadAnnCfg();
+  if (cfg.smooth !== undefined) annSmooth = cfg.smooth;
+  if (cfg.palmReject !== undefined) annPalmReject = cfg.palmReject;
+  // Sync UI controls
+  var smR = document.getElementById('ann-smooth-range');
+  var smD = document.getElementById('ann-smooth-display');
+  if (smR) smR.value = Math.round(annSmooth * 100);
+  if (smD) smD.textContent = Math.round(annSmooth * 100) + '%';
+  var prB = document.getElementById('palm-reject-btn');
+  if (prB) {
+    prB.innerHTML = '&#128586; Palm Reject: ' + (annPalmReject ? 'ON' : 'OFF');
+    prB.classList.toggle('active', annPalmReject);
+  }
+  document.querySelectorAll('.qcard-canvas').forEach(function(canvas) {
+    var qid = canvas.dataset.qid;
+    var qcard = canvas.closest('.qcard');
+    canvas.width = qcard.offsetWidth; canvas.height = qcard.scrollHeight;
+    var ctx = canvas.getContext('2d');
+    annCanvases[qid] = { canvas: canvas, ctx: ctx };
+    annStrokes[qid] = (anns[qid] && anns[qid].strokes) ? anns[qid].strokes : [];
+    _schedRdraw(qid);
+    canvas.addEventListener('pointerdown',  function(e) { _annDown(e, qid); });
+    canvas.addEventListener('pointermove',  function(e) { _annMove(e, qid); });
+    canvas.addEventListener('pointerup',    function(e) { _annUp(e, qid); });
+    canvas.addEventListener('pointerleave', function(e) { _annUp(e, qid); });
+    canvas.addEventListener('pointercancel',function(e) {
+      _cancelAnnStroke(qid);
+    });
+  });
+  if (window.ResizeObserver) {
+    var annRo = new ResizeObserver(function(entries) {
+      entries.forEach(function(e) { _onQcardResize(e.target); });
+    });
+    document.querySelectorAll('.qcard').forEach(function(qcard) { annRo.observe(qcard); });
+  }
+  document.addEventListener('keydown', function(e) {
+    if (!document.body.classList.contains('mode-annotate')) return;
+    if (e.target.classList && e.target.classList.contains('sticky-canvas')) {
+      if (e.ctrlKey && !e.shiftKey && e.key === 'z') { e.preventDefault(); _noteUndo(e.target); }
+      if (e.ctrlKey && (e.key === 'y' || (e.shiftKey && e.key === 'z'))) { e.preventDefault(); _noteRedo(e.target); }
+      return;
+    }
+    if (e.ctrlKey && !e.shiftKey && e.key === 'z') { e.preventDefault(); annUndo(); }
+    if (e.ctrlKey && (e.key === 'y' || (e.shiftKey && e.key === 'z'))) { e.preventDefault(); annRedo(); }
+  });
+  _restoreHL();
+  _initSelPopup();
+}
+
+function _annDown(e, qid) {
+  if (e.pointerType === 'touch' && annPalmReject &&
+      ((e.width || 0) > PALM_W || (e.height || 0) > PALM_W)) return; // reject palm
+  e.preventDefault();
+  if (annTool === 'pan') { _stopInertia(); annScrollY = e.clientY; return; } // pan mode
+  annIsDrawing = true;
+  if (annTool === 'erase') return;
+  annCurrentStroke = { id: 'sk_' + Date.now(), color: annColor, width: annWidth, points: [] };
+  var c = annCanvases[qid].canvas, r = c.getBoundingClientRect();
+  annLastX = e.clientX - r.left; annLastY = e.clientY - r.top;
+  annCurrentStroke.points.push({ x: +(annLastX / c.width).toFixed(3), y: Math.round(annLastY) });
+}
+function _annMove(e, qid) {
+  if (e.pointerType === 'touch' && annPalmReject &&
+      ((e.width || 0) > PALM_W || (e.height || 0) > PALM_W)) return; // reject palm
+  if (annTool === 'pan' && annScrollY !== null) { // single-finger pan scroll
+    var dp = annScrollY - e.clientY;
+    _scrollV = dp * 0.7 + _scrollV * 0.3;
+    window.scrollBy(0, dp); annScrollY = e.clientY; e.preventDefault(); return;
+  }
+  if (annTool === 'erase' && annIsDrawing) { _annErase(e, qid); return; }
+  if (!annIsDrawing) return;
+  e.preventDefault();
+  var c = annCanvases[qid].canvas, r = c.getBoundingClientRect();
+  var px = e.clientX - r.left, py = e.clientY - r.top;
+  var dx = px - annLastX, dy = py - annLastY;
+  if (dx * dx + dy * dy < THROTTLE_SQ) return;
+  annLastX = px; annLastY = py;
+  annCurrentStroke.points.push({ x: +(px / c.width).toFixed(3), y: Math.round(py) });
+  _rdrawWithCurrent(qid);
+}
+function _annUp(e, qid) {
+  if (annTool === 'pan') {
+    if (annScrollY !== null) { _launchInertia(); annScrollY = null; }
+    return;
+  }
+  if (!annIsDrawing) return; annIsDrawing = false;
+  if (annCurrentStroke && annCurrentStroke.points.length > 1) {
+    annStrokes[qid] = annStrokes[qid] || [];
+    annStrokes[qid].push(annCurrentStroke);
+    annUndoStacks[qid] = []; _saveAnn(qid);
+  }
+  annCurrentStroke = null; _schedRdraw(qid);
+}
+function _annErase(e, qid) {
+  var c = annCanvases[qid]; if (!c) return;
+  var r = c.canvas.getBoundingClientRect();
+  var px = e.clientX - r.left, py = e.clientY - r.top;
+  var before = (annStrokes[qid] || []).length;
+  annStrokes[qid] = (annStrokes[qid] || []).filter(function(stroke) {
+    return !stroke.points.some(function(pt) {
+      var dx = pt.x * c.canvas.width - px, dy = pt.y - py; // pt.y is absolute pixels
+      return dx * dx + dy * dy < ERASE_R * ERASE_R;
+    });
+  });
+  if ((annStrokes[qid] || []).length !== before) { _schedRdraw(qid); _saveAnn(qid); }
+}
+function annUndo(qid) {
+  qid = qid || _centreQid();
+  if (!qid || !annStrokes[qid] || !annStrokes[qid].length) return;
+  annUndoStacks[qid] = annUndoStacks[qid] || [];
+  annUndoStacks[qid].push(annStrokes[qid].pop());
+  _schedRdraw(qid); _saveAnn(qid);
+}
+function annRedo(qid) {
+  qid = qid || _centreQid();
+  if (!qid || !annUndoStacks[qid] || !annUndoStacks[qid].length) return;
+  annStrokes[qid] = annStrokes[qid] || [];
+  annStrokes[qid].push(annUndoStacks[qid].pop());
+  _schedRdraw(qid); _saveAnn(qid);
+}
+function _centreQid() {
+  var best = null, bestD = Infinity;
+  document.querySelectorAll('.qcard-canvas').forEach(function(cv) {
+    var r = cv.getBoundingClientRect();
+    var d = Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+    if (d < bestD) { bestD = d; best = cv.dataset.qid; }
+  });
+  return best;
+}
+function _cancelAnnStroke(qid) {
+  if (annIsDrawing) { annIsDrawing = false; annCurrentStroke = null; _schedRdraw(qid); }
+}
+function _stopInertia() {
+  if (_scrollRaf) { cancelAnimationFrame(_scrollRaf); _scrollRaf = null; }
+  _scrollV = 0;
+}
+function _launchInertia() {
+  if (_scrollRaf) cancelAnimationFrame(_scrollRaf);
+  (function tick() {
+    if (Math.abs(_scrollV) < 0.5) { _scrollV = 0; return; }
+    window.scrollBy(0, _scrollV);
+    _scrollV *= 0.91; // friction — higher = more glide
+    _scrollRaf = requestAnimationFrame(tick);
+  })();
+}
+function _loadAnnCfg() {
+  try { return JSON.parse(localStorage.getItem(ANN_CFG_KEY) || '{}'); } catch(e) { return {}; }
+}
+function _saveAnnCfg() {
+  localStorage.setItem(ANN_CFG_KEY, JSON.stringify({ smooth: annSmooth, palmReject: annPalmReject }));
+}
+function togglePalmReject(btn) {
+  annPalmReject = !annPalmReject;
+  btn.innerHTML = '&#128586; Palm Reject: ' + (annPalmReject ? 'ON' : 'OFF');
+  btn.classList.toggle('active', annPalmReject);
+  _saveAnnCfg();
+}
+function changeAnnSmooth(input) {
+  annSmooth = +input.value / 100;
+  var d = document.getElementById('ann-smooth-display');
+  if (d) d.textContent = input.value + '%';
+  _saveAnnCfg();
+  // Live redraw: all existing strokes update instantly
+  Object.keys(annCanvases).forEach(function(qid) { _schedRdraw(qid); });
+}
+
+
+function toggleNote(btn) {
+  var qid = btn.dataset.qid;
+  var note = btn.closest('.qcard').querySelector('.sticky-note');
+  note.classList.toggle('visible');
+  if (note.classList.contains('visible')) _initSticky(qid, note);
+  btn.classList.toggle('has-note', note.classList.contains('visible'));
+}
+function closeNote(btn) { btn.closest('.sticky-note').classList.remove('visible'); }
+function _initSticky(qid, note) {
+  var sc = note.querySelector('.sticky-canvas');
+  if (sc._init) return;
+  sc.width = Math.max(note.clientWidth - 2, 50);
+  sc.height = Math.max(note.clientHeight - 26, 50);
+  var ctx = sc.getContext('2d');
+  var anns = _loadAnns();
+  sc._qid = qid; sc._ctx = ctx;
+  sc._strokes = (anns[qid] && anns[qid].note) ? anns[qid].note : [];
+  sc._undo = []; sc._color = '#e74c3c'; sc._width = 3; sc._tool = 'pen';
+  _rdrawNote(sc);
+  sc.addEventListener('pointerdown', function(e) { _nDown(e, sc); });
+  sc.addEventListener('pointermove', function(e) { _nMove(e, sc); });
+  sc.addEventListener('pointerup',   function(e) { _nUp(e, sc); });
+  // Inject mini toolbar into header (once)
+  var header = note.querySelector('.sticky-note-header');
+  if (!header.querySelector('.note-mini-bar')) {
+    var bar = document.createElement('div'); bar.className = 'note-mini-bar';
+    bar.innerHTML =
+      '<span class="nc act" style="background:#e74c3c" data-c="#e74c3c"></span>' +
+      '<span class="nc" style="background:#2980b9" data-c="#2980b9"></span>' +
+      '<span class="nc" style="background:#27ae60" data-c="#27ae60"></span>' +
+      '<span class="nc" style="background:#111111" data-c="#111111"></span>' +
+      '<input class="nw" type="range" min="1" max="8" value="3">' +
+      '<button class="ne">&#9998;</button>' +
+      '<button class="nu">&#8617;</button>';
+    header.insertBefore(bar, header.firstChild);
+    bar.querySelectorAll('.nc').forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        sc._color = dot.dataset.c; sc._tool = 'pen';
+        var neB = bar.querySelector('.ne');
+        neB.innerHTML = '&#9998;'; neB.className = 'ne';
+        bar.querySelectorAll('.nc').forEach(function(d) { d.classList.remove('act'); });
+        dot.classList.add('act');
+      });
+    });
+    var wIn = bar.querySelector('.nw');
+    if (wIn) wIn.addEventListener('input', function() { sc._width = +wIn.value; });
+    var neB = bar.querySelector('.ne');
+    if (neB) neB.addEventListener('click', function() {
+      sc._tool = sc._tool === 'erase' ? 'pen' : 'erase';
+      neB.innerHTML = sc._tool === 'erase' ? '&#11036;' : '&#9998;';
+      neB.className = sc._tool === 'erase' ? 'ne erasing' : 'ne';
+    });
+    var nuB = bar.querySelector('.nu');
+    if (nuB) nuB.addEventListener('click', function() { _noteUndo(sc); });
+  }
+  // Resize observer: sync canvas to note size
+  if (window.ResizeObserver) {
+    new ResizeObserver(function() {
+      var nW = Math.max(note.clientWidth - 2, 50);
+      var nH = Math.max(note.clientHeight - 26, 50);
+      if (sc.width === nW && sc.height === nH) return;
+      sc.width = nW; sc.height = nH;
+      _rdrawNote(sc);
+    }).observe(note);
+  }
+  sc._init = true;
+}
+function _rdrawNote(sc) {
+  sc._ctx.clearRect(0, 0, sc.width, sc.height);
+  (sc._strokes || []).forEach(function(stroke) { _drawStroke(sc._ctx, stroke, sc); });
+}
+function _nDown(e, sc) {
+  sc.focus(); e.preventDefault(); sc._drawing = true;
+  if (sc._tool === 'erase') return;
+  sc._cur = { id: 'n_' + Date.now(), color: sc._color, width: sc._width, points: [] };
+  var r = sc.getBoundingClientRect();
+  sc._cur.points.push({ x: +((e.clientX - r.left) / sc.width).toFixed(3), y: Math.round(e.clientY - r.top) });
+}
+function _nErase(e, sc) {
+  var r = sc.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  var before = sc._strokes.length;
+  sc._strokes = sc._strokes.filter(function(stroke) {
+    return !stroke.points.some(function(pt) {
+      var dx = pt.x * sc.width - px, dy = pt.y - py; // pt.y is absolute pixels
+      return dx * dx + dy * dy < ERASE_R * ERASE_R;
+    });
+  });
+  if (sc._strokes.length !== before) { _rdrawNote(sc); _saveNote(sc); }
+}
+function _nMove(e, sc) {
+  if (sc._tool === 'erase' && sc._drawing) { _nErase(e, sc); return; }
+  if (!sc._drawing) return;
+  e.preventDefault();
+  var r = sc.getBoundingClientRect();
+  sc._cur.points.push({ x: +((e.clientX - r.left) / sc.width).toFixed(3), y: Math.round(e.clientY - r.top) });
+  _rdrawNote(sc);
+  if (sc._cur.points.length > 1) _drawStroke(sc._ctx, sc._cur, sc);
+}
+function _nUp(e, sc) {
+  if (!sc._drawing) return; sc._drawing = false;
+  if (sc._cur && sc._cur.points.length > 1) {
+    sc._strokes.push(sc._cur); sc._undo = []; _saveNote(sc);
+  }
+  sc._cur = null; _rdrawNote(sc);
+}
+function _saveNote(sc) {
+  var anns = _loadAnns(); anns[sc._qid] = anns[sc._qid] || {};
+  anns[sc._qid].note = sc._strokes; localStorage.setItem(ANN_KEY, JSON.stringify(anns));
+}
+function _noteUndo(sc) {
+  if (!sc._strokes || !sc._strokes.length) return;
+  sc._undo = sc._undo || []; sc._undo.push(sc._strokes.pop());
+  _rdrawNote(sc); _saveNote(sc);
+}
+function _noteRedo(sc) {
+  if (!sc._undo || !sc._undo.length) return;
+  sc._strokes.push(sc._undo.pop()); _rdrawNote(sc); _saveNote(sc);
+}
+
+function setAnnTool(tool) {
+  annTool = tool;
+  document.body.className = document.body.className.replace(/\btool-\w+/g, '').trim();
+  document.body.classList.add('tool-' + tool);
+  document.querySelectorAll('.ann-tool-btn').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.tool === tool);
+  });
+}
+function setAnnColor(el) {
+  annColor = el.dataset.color;
+  document.querySelectorAll('.ann-color').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+}
+function setAnnWidth(input) { annWidth = +input.value; }
+function clearAllAnnotations() {
+  if (!confirm('Clear all annotations on this page? This cannot be undone.')) return;
+  localStorage.removeItem(ANN_KEY);
+  Object.keys(annStrokes).forEach(function(qid) { annStrokes[qid] = []; _schedRdraw(qid); });
+  document.querySelectorAll('mark[class^="hl-"]').forEach(function(m) {
+    var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m);
+  });
+}
+
+// === CUSTOM SELECTION POPUP ===
+var _selPop = null;
+function _initSelPopup() {
+  _selPop = document.getElementById('sel-popup');
+  if (!_selPop) return;
+  // Hide popup when user clicks outside it
+  document.addEventListener('mousedown', function(e) {
+    if (_selPop && !_selPop.contains(e.target)) _hideSelPopup();
+  });
+  // Show popup when user makes a text selection inside a qcard
+  document.addEventListener('selectionchange', function() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) {
+      // Small delay: avoids hiding before a button click registers
+      setTimeout(function() {
+        var s = window.getSelection();
+        if (!s || s.isCollapsed) _hideSelPopup();
+      }, 120);
+      return;
+    }
+    var range = sel.getRangeAt(0);
+    var node = range.commonAncestorContainer;
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || !el.closest('.qcard')) { _hideSelPopup(); return; }
+    if (document.body.classList.contains('mode-annotate')) { _hideSelPopup(); return; }
+    _showSelPopup(range);
+  });
+}
+function _showSelPopup(range) {
+  if (!_selPop) return;
+  var rect = range.getBoundingClientRect();
+  if (!rect || (rect.width < 2 && rect.height < 2)) return;
+  var x = rect.left + rect.width / 2;
+  // Clamp horizontally so popup stays within viewport
+  x = Math.max(120, Math.min(window.innerWidth - 120, x));
+  var popH = 46;
+  var top = rect.top - popH - 8;
+  if (top < 60) top = rect.bottom + 8; // flip below selection when near top
+  _selPop.style.left = x + 'px';
+  _selPop.style.top = top + 'px';
+  // Show remove-hl button only when selection contains a highlight
+  var frag = range.cloneContents();
+  var hasHL = !!(frag.querySelector && frag.querySelector('mark[class^="hl-"]'));
+  var rb = document.getElementById('sel-remove-btn');
+  if (rb) rb.style.display = hasHL ? '' : 'none';
+  _selPop.classList.add('visible');
+}
+function _hideSelPopup() {
+  if (_selPop) _selPop.classList.remove('visible');
+}
+function selHighlight(color) {
+  var sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.rangeCount) { _hideSelPopup(); return; }
+  var range = sel.getRangeAt(0);
+  var node = range.commonAncestorContainer;
+  var el = node.nodeType === 1 ? node : node.parentElement;
+  var qcard = el ? el.closest('.qcard') : null;
+  if (!qcard) { _hideSelPopup(); return; }
+  var mark = document.createElement('mark');
+  mark.className = 'hl-' + color;
+  try {
+    range.surroundContents(mark);
+  } catch(e) {
+    // Range crosses element boundaries — extract and re-insert
+    try {
+      var frag = range.extractContents();
+      mark.appendChild(frag);
+      range.insertNode(mark);
+    } catch(e2) { _hideSelPopup(); return; }
+  }
+  sel.removeAllRanges();
+  _saveHL(qcard);
+  _hideSelPopup();
+}
+function selRemoveHighlight() {
+  var sel = window.getSelection();
+  if (!sel || !sel.rangeCount) { _hideSelPopup(); return; }
+  var range = sel.getRangeAt(0);
+  var node = range.commonAncestorContainer;
+  var el = node.nodeType === 1 ? node : node.parentElement;
+  var qcard = el ? el.closest('.qcard') : null;
+  if (!qcard) { _hideSelPopup(); return; }
+  var toRemove = [];
+  qcard.querySelectorAll('mark[class^="hl-"]').forEach(function(m) {
+    if (sel.containsNode(m, true)) toRemove.push(m);
+  });
+  toRemove.forEach(function(m) {
+    var p = m.parentNode;
+    while (m.firstChild) p.insertBefore(m.firstChild, m);
+    p.removeChild(m);
+  });
+  sel.removeAllRanges();
+  _saveHL(qcard);
+  _hideSelPopup();
+}
+function selCopy() {
+  var sel = window.getSelection();
+  if (sel && !sel.isCollapsed) {
+    try { document.execCommand('copy'); } catch(e) {}
+  }
+  _hideSelPopup();
+}
+function selSearch() {
+  var sel = window.getSelection();
+  var q = sel ? sel.toString().trim() : '';
+  if (q) window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
+  _hideSelPopup();
+}
+function _saveHL(qcard) {
+  var qid = qcard.dataset.id;
+  var anns = _loadAnns(); anns[qid] = anns[qid] || {};
+  var hl = {};
+  var qt = qcard.querySelector('.q-text');         if (qt) hl.qt = qt.innerHTML;
+  var op = qcard.querySelector('.opts');            if (op) hl.op = op.innerHTML;
+  var ex = qcard.querySelector('.explanation-ar'); if (ex) hl.ex = ex.innerHTML;
+  var wa = qcard.querySelector('.written-answer'); if (wa) hl.wa = wa.innerHTML;
+  var ar = qcard.querySelector('.answer-reveal');  if (ar) hl.ar = ar.innerHTML;
+  anns[qid].hl = hl;
+  localStorage.setItem(ANN_KEY, JSON.stringify(anns));
+}
+function _restoreHL() {
+  var anns = _loadAnns();
+  document.querySelectorAll('.qcard').forEach(function(qcard) {
+    var qid = qcard.dataset.id;
+    var hl = anns[qid] && anns[qid].hl;
+    if (!hl) return;
+    var qt = qcard.querySelector('.q-text');         if (qt && hl.qt) qt.innerHTML = hl.qt;
+    var op = qcard.querySelector('.opts');            if (op && hl.op) op.innerHTML = hl.op;
+    var ex = qcard.querySelector('.explanation-ar'); if (ex && hl.ex) ex.innerHTML = hl.ex;
+    var wa = qcard.querySelector('.written-answer'); if (wa && hl.wa) wa.innerHTML = hl.wa;
+    var ar = qcard.querySelector('.answer-reveal');  if (ar && hl.ar) ar.innerHTML = hl.ar;
+  });
+}
+</script>
+</body>
+</html>
